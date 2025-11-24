@@ -1,0 +1,408 @@
+\section{Cản trở Brauer}
+\subsection{Nhóm Brauer của một trường}
+\begin{definition}
+    Cho $A$ là một đại số trên trường $K$. Khi đó 
+    \begin{enumerate}
+        \item $A$ được gọi là \textit{đơn} nếu nó chỉ có hai ideal là $0$ và $A$.
+
+        \item $A$ được gọi là \textit{trung tâm} nếu $Z(A):=\{a\in A: ab=ba~\forall b\in A\}=\{x\cdot 1: x\in K\}$.
+
+        \item Nếu $A$ vừa đơn, vừa trung tâm, ta kí hiệu $A$ là \textbf{CSA}.
+
+        \item $A$ được gọi là một đại số chia nếu mọi phần tử khác 0 trong $A$ đều khả nghịch.
+        
+        \item Đại số đối ngẫu của $A$, kí hiệu $A^o$, thu được bằng cách đảo ngược thứ tự phép nhân trong $A$, hay nói cách khác trong $A^o$ định nghĩa bởi
+        \[a\cdot b := ba\]
+        với vế phải là phép nhân trong $A$.
+    \end{enumerate}
+\end{definition}
+\begin{Comment}
+    \begin{itemize}
+        \item Các phần tử của $A^o$ giống hệt $A$, chỉ khác cấu trúc phép nhân.
+
+        \item Nếu $A$ là đại số giao hoán thì $A=A^o$, còn nếu $A$ không giao hoán thì nói chung $A\ncong A^o$.
+
+        \item Nếu $A=M_n(K)$ thì $A^o\cong M_n(K)^{op}$, tức là đại số ma trận với phép nhân đảo chiều. Có một đẳng cấu tự nhiên $A\to A^o, m\mapsto m^t$ vì $(ab)^t=b^ta^t$.
+    \end{itemize}    
+\end{Comment}
+\begin{theorem}[Wedderburn]
+    \begin{enumerate}
+        \item Mọi vành chia hữu hạn đều giao hoán.
+        \item Cho $A$ là một $K$-đại số đơn hữu hạn chiều. Khi đó tồn tại $n\in \N$ và một đại số chia $D$ trên $K$ thoả mãn $A\cong M_n(D)$ với $D$ được xác định duy nhất sai khác đẳng cấu.
+    \end{enumerate}
+\end{theorem}
+\begin{definition}
+    Cho $a,b\in K^{\times}$ với $K$ là trường có đặc số khác 2. Khi đó \textit{đại số quaternion} $(a,b)$ là một $K-$đại số 4 chiều với cơ sở là $\{1,i,j,ij\}$ với phép nhân thoả mãn
+    \[i^2=a,\quad j^2=b,\quad ij = -ji.\]
+
+    Với $q=x+yi+zj+tij$, kí hiệu $\overline{q}:=x-yi-zj-tij$ là liên hợp của $q$ và $N(q)=q\cdot \overline{q}=x^2-ay^2-bz^2+abt^2\in K$ được gọi là chuẩn của $q$.
+
+    Nói riêng, khi $a=b=-1$ và $K=\R$, kí hiệu $(-1,-1)=\HH$ và gọi là đại số quaternion Hamilton.
+\end{definition}
+Ta liệt kê các tính chất của đại số quaternion như sau
+\begin{enumerate}
+    \item $q\in (a,b)$ khả nghịch nếu và chỉ nếu $N(q)\neq 0$.
+    \item Với mọi $u,v\in K^{\times}$ thì $(a,b)\cong (u^2a,v^2b)$.
+    \item $(a,b)\cong (b,a)$.
+    \item $(a,b)$ được gọi là tách được (split) nếu $(a,b)\cong M_2(\R)$.
+    \item $(a,b)$ là đại số đơn và trung tâm.
+
+    \item $(a,b)\otimes(a,b')\cong (a,bb')\otimes M_2(K)$.
+
+    \item $(a,b)\otimes (a,b)\cong M_4(K)$.
+\end{enumerate}
+Từ đây, ta kí hiệu: \textit{FCSA} để chỉ các đại số đơn, trung tâm và hữu hạn chiều.
+\begin{definition}
+    Cho $A,B$ là hai FCSA trên trường $K$. Khi đó $A$ và $B$ được gọi là đồng dạng nếu tồn tại $m,n\in \N$ sao cho 
+    \[A\otimes M_n(K)\cong B\otimes M_m(K).\]
+    Kí hiệu: $A\sim B$.
+\end{definition}
+\begin{proposition}
+    Quan hệ đồng dạng nói trên là một quan hệ tương đương.
+\end{proposition}
+\begin{Comment}
+    Nhắc lại: với $A$ là một $K-$đại số và $m,n\in \N$ thì
+    \begin{itemize}
+        \item $A\otimes M_n(K)\cong M_n(A)$.
+        \item $M_p(K)\otimes M_q(K)\cong M_{pq}(K)$.
+    \end{itemize}
+\end{Comment}
+\begin{proof}
+    Tính phản xạ và đối xứng của quan hệ tương đương $\sim$ giữa hai FCSA là hiển nhiên. Vì vậy, ta chỉ cần kiểm tra tính bắc cầu.
+
+    Giả sử $A,B,C$ là các FCSA trên trường $K$ mà $A\sim B$ và $B\sim C$. Khi đó tồn tại các số nguyên dương $m,n,p,q$ sao cho 
+    \[A\otimes M_n(K)\cong B\otimes M_m(K) \text{ và } B\otimes M_p(K)\cong C\otimes M_q(K).\]
+    Suy ra $A\sim C$ vì
+    \begin{align*}
+        A\otimes M_{mp}(K)
+        &\cong A\otimes M_m(K) A\otimes M_p(K)\\
+        &\cong B\otimes M_n(K) A\otimes M_p(K)\\
+        &\cong B\otimes M_p(K) A\otimes M_n(K)\\
+        &\cong C\otimes M_q(K) A\otimes M_n(K)\\
+        &\cong C\otimes M_{nq}(K).
+    \end{align*}
+\end{proof}
+\begin{proposition}
+    Cho các FCSA trên trường $K$ là $A_1\sim A_2$ và $B_1\sim B_2$. Khi đó $A_1\otimes B_1\sim A_2\otimes B_2$.
+\end{proposition}
+\begin{proof}
+    Theo giả thiết, tồn tại $m,n,p,q\in N$ sao cho 
+    \[A_1\otimes M_n(K)\cong A_2\otimes M_m(K) \text{ và } B_1\otimes M_p(K)\cong B_2\otimes M_q(K)\]
+    Suy ra $A_1\otimes B_1\sim A_2\otimes B_2$ vì 
+    \begin{align*}
+        (A_1\otimes A_2)\otimes M_{np}(K)
+        &\cong A_1\otimes M_n(K)\otimes B_1 \otimes M_p(K)\\
+        &\cong A_2\otimes M_m(K)\otimes B_2 \otimes M_q(K)\\
+        &\cong (A_2\otimes B_2)\otimes M_{mq}(K).
+    \end{align*}
+\end{proof}
+\begin{proposition}
+    Tập các lớp tương đương của các FCSA trên $K$ tạo thành một nhóm abel với luật hợp thành
+    \[[A]\cdot [B]:=[A\otimes B]\]
+    và $[K]$ là phần tử đơn vị.
+\end{proposition}
+\begin{proof}
+    Theo \cref{prop:3.5} thì luật hợp thành nêu trên được định nghĩa tốt. Tính giao hoán và kết hợp của tích tensor cảm sinh tính giao hoán và kết hợp trên các lớp tương đương của các FCSA. Hơn nữa, $A\otimes K \cong A$ với mọi CSA $A$ nên $[k]$ chính là phần tử đơn vị. Ngoài ra, nghịch đảo của $A$ chính là đại số đối ngẫu $A^o$ vì $A\otimes A^o\cong M_n(K)$ với $n=\dim_K(A)$ và $[K]=[M_n(K)]$.
+\end{proof}
+\begin{definition}[Nhóm Brauer của một trường]
+    Nhóm abel các lớp tương đương của các FCSA trên trường $K$ được gọi là \textit{nhóm Brauer} của $K$ và được ký hiệu là $\Br(K)$.
+\end{definition}
+
+\begin{Comment}
+\begin{enumerate}
+    \item Giả sử \( \mathrm{char}(K) \neq 2 \). Khi đó, mọi đại số quaternion \( (a, b) \) trên trường \( K \) đều là FCSA (cụ thể là chiều 4). Ngoài ra:
+    \[
+    (a, b) \cong (a, b)^{\circ} \quad \text{và} \quad (a, b) \otimes (a, b) \cong M_4(k).
+    \]
+    Dẫn đến
+    \[
+    [(a, b)] \in \mathrm{Br}(k), \quad \text{với bậc (order) tối đa là 2.}
+    \]
+    (Trong trường hợp \( (a, b) \) phân rã (split), thì bậc là 1).
+    
+    Hơn nữa, với mọi \( a, b, b' \in k^\times \), ta có:
+    \[
+    [(a, b)] \cdot [(a, b')] = [(a, bb')]
+    \]
+
+    \item Theo định lý Wedderburn, mọi FCSA $A$ trên một trường \( K \) đều thoả mãn
+    \[
+    A \cong M_n(D) \cong D \otimes M_n(K)
+    \]
+    với \( D \) là một đại số phân chia trung tâm trên \( K \) và \( n \geq 1 \).
+    
+    Vì \( A \) là đại số trung tâm, nên:
+    \[
+    Z(D) \cong Z(M_n(D)) = K,
+    \]
+    do đó \( D \) cũng là đại số trung tâm trên \( K \). Vậy:
+    \[
+    [D] = [A] \in \mathrm{Br}(K).
+    \]
+    Hay nói cách khác, mọi phần tử của nhóm Braủe là lớp tương đương của một đại số chia trung tâm nào đó trên $K$.
+\end{enumerate}
+\end{Comment}
+\begin{proposition}
+    Nhóm Brauer của một trường hữu hạn là tầm thường.
+\end{proposition}
+\begin{proof}
+    Giả sử $A$ là một FCSA trên trường hữu hạn $F_q$. Vì $A$ là một không gian vector trên trường hữu hạn nên $A$ cũng hữu hạn phần tử. Theo định lý Wedderburn, tồn tại duy nhất (sai khác đẳng cấu) một đại số chia $D$ trên $K$ và $n\in \N$ sao cho $A\cong M_n(D)$. 
+    
+    Ta có \[Z(A)=Z(M_n(D))\cong Z(D).\]
+    Vì $A$ là đại số trung tâm, $D$ cũng là trung tâm, vì vậy $Z(D)\cong \F_q$.
+
+    Mặt khác, $A$ hữu hạn nên $D$ hữu hạn, theo định lý Wedderburn thì $D$ là một trường, nên $Z(D)=D$. Vì vậy $D\cong \F_q$. Tức $[A]=[\F_q]$. Do đó nhóm Brauer của một trường hữu hạn là tầm thường.
+\end{proof}
+\begin{proposition}
+    Nhóm Brauer của một trường đóng đại số là tầm thường.
+\end{proposition}
+\begin{proof}
+    Giả sử tồn tại một FCSA \( A \) trên \( \overline{k} \) sao cho \( [A] \ne [\overline{k}] \). Theo định lý Wedderburn, tồn tại đại số phân chia trung tâm \( D \) sao cho:
+\[
+A \cong M_n(D), \quad D \ne \overline{k}.
+\]
+Gọi \( K = \phi(\overline{k}) \subset D \), trong đó \( \phi(x) = x \cdot 1 \). Khi đó \( K \cong \overline{k} \) nên là trường đóng đại số.
+
+Chọn \( d \in D \setminus K \). Vì \( D \) hữu hạn chiều trên \( K \), nên tồn tại đa thức đơn \( f \in K[x] \) sao cho \( f(d) = 0 \). Do \( K \) đóng đại số, \( f \) phân tích được, nhưng điều này mâu thuẫn với tính tối tiểu của \( f \) nếu \( f \) khả phân. Do đó \( K(d) = K \Rightarrow d \in K \), mâu thuẫn với \( d \notin K \).
+
+Vậy \( D = \overline{k} \), suy ra \( A \cong M_n(\overline{k}) \Rightarrow [A] = [\overline{k}] \). Do đó:
+\[
+\mathrm{Br}(\overline{k}) = 0. \quad \square
+\]
+\end{proof}
+\begin{theorem}[Frobenius]
+    Một đại số chia hữu hạn chiều trên $\R$ đẳng cấu với $\R$ hoặc $\C$ hoặc $\HH$.
+\end{theorem}
+\begin{proposition}
+    $\Br(\R)=\{[\R],[\HH]\}\cong \Z/2\Z$.
+\end{proposition}
+\begin{proof}
+    Giả sử $A$ là một FCSA trên $\R$. Theo định lý Wedderburn và định lý Frobenius thì $A\cong M_n(D)$ với $D\in \{\R,\C,\HH\}$ và $n\in \N$ nào đó. 
+    \begin{itemize}
+        \item Nếu $A\cong M_n(\R)$ thì $[A]=[\R]$ là đơn vị của $\Br(\R)$.
+
+        \item Nếu $A\cong M_n(\C)$ thì $Z(A)\cong Z(\C)=\C$, mâu thuẫn với việc $A$ là đại số trung tâm thì $Z(A)$ phải bằng $\R$.
+
+        \item Nếu $A\cong M_n(\HH)\cong \HH \otimes M_n(\R)$, ta có $\HH$ là đại số chia, trung tâm trên $\R$, $\HH^o=\HH$ và $\HH\otimes\HH\cong M_4(\R)$ nên $[\HH]\cdot [\HH]=[M_4(\R)]=[\R]$, tức $[\HH]$ có cấp 2 trong $\Br(\R)$. 
+    \end{itemize}
+\end{proof}
+\begin{proposition}
+    Cho $K$ là một trường địa phương (phi acsimet), khi đó $\Br(K)\cong \Q/\Z$.
+\end{proposition}
+\subsection{Nhóm Brauer của một đa tạp}
+\begin{definition}[Đa tạp xạ ảnh]
+    Cho tập con $S\subset k[x_0,\ldots,x_n]$ các đa thức thuần nhất. Khi đó các tập con 
+    \[V(S):=\{P\in \PP^n_{\overline{k}}: f(P)=0~\forall f\in S\}\]
+    của $\PP^n_{\overline{k}}$ được gọi là đa tạp xạ ảnh trên $k$.
+\end{definition}
+\begin{definition}
+    Cho $X\subset \PP^n_{\overline{k}}$ là một đa tạp xạ ảnh trên $k$. Khi đó
+    \[I(X):=\left<f\in k[x_0,\ldots,x_n]\text{ thuần nhất }: f(P)=0~\forall P\in X\right>\trianglelefteq k[x_0,\ldots,x_n] \]
+    được gọi là một ideal của $X$.
+\end{definition}
+\begin{definition}
+    Cho $X\subset \PP^n_{\overline{k}}$ là một đa tạp xạ ảnh trên $k$, khi đó vành thương
+    \[\Gamma(X):=k[x_0,\ldots,x_n]/I(X)\]
+    được gọi là \textit{vành toạ độ thuần nhất của $X$}.
+\end{definition}
+\begin{definition}
+    Cho $X$ là một đa tạp xạ ảnh và $J\trianglelefteq \Gamma(X)$ là một ideal đồng nhất. Tập con 
+    \[V(J):=\{P\in X: f(P)=0~\forall { đa thức đồng nhất }f\in J\}\]
+    của $X$ được gọi là một đa tạp con xạ ảnh của $X$.
+\end{definition}
+\begin{definition}
+    Cho $X$ là một đa tạp xạ ảnh trên $k$. Nếu $X=X_1\cup X_2$ với $X_1,X_2\subsetneq X$ là các tập con đóng (theo topo Zariski) thì $X$ được gọi là khả quy trên $k$, ngược lại thì được gọi là bất khả quy. (Nếu $k$ là trường đóng đại số, ta nói đơn giản $X$ là khả quy hoặc bất khả quy).
+\end{definition}
+\begin{definition}
+    Một đa tạp xạ ảnh $X$ trên trường $k$ được gọi là \textit{bất khả quy hình học} nếu $X$ là bất khả quy trên $k$ và khi xem $X$ là một đa tạp trên bao đóng đại số $\overline{k}$ của $k$ thì vẫn là bất khả quy.
+\end{definition}
+\begin{definition}
+    Cho $X$ là một đa tạp xạ ảnh khác rỗng.
+    \begin{itemize}
+        \item Giả sử tồn tại một dãy 
+        \[\emptyset \neq Y_0\subsetneq Y_1\subsetneq \cdots \subsetneq Y_n\subset X\]
+        độ dài $n$ các tập con đóng, bất khả quy của $X$, khi đó chiểu của $X$, kí hiệu $\dim(X)$ bằng supremum của độ dài $n\in \N$ của các dãy con nói trên.
+
+        \item Giả sử $\emptyset\neq Y\subset X$ là một tập con đóng, bất khả quy. Khi đó supremum của các $n\in \N$ thoả mãn tồn tại dãy 
+        \[Y\subset Y_0\subsetneq Y_1\subsetneq \cdots \subsetneq Y_n\subset X\]
+        được gọi là \textit{đối chiều của} $Y$ trong $X$, kí hiệu $\codim_XY$.
+
+        \item Nếu mọi thành phần bất khả quy của $X$ có chiều $n$ thì $X$ được gọi là có chiều thuần $n$ (pure dimension $n$).
+    \end{itemize}
+\end{definition}
+\begin{definition}
+    Một đa tạp xạ ảnh được gọi là
+    \begin{itemize}
+        \item đường cong nếu chiều thuần của nó bằng 1.
+        \item mặt nếu chiều thuần của nó bằng 2.
+    \end{itemize}
+\end{definition}
+\begin{definition}
+    Cho $X$ là một đa tạp xạ ảnh và $P\in X$. Vành địa phương của $X$ tại $P$ là
+    \[\mathcal{O}_{X,P}:=\left\{f/g: f,g\in \Gamma(X), g(P)\neq 0\right\}\]
+    với duy nhất một ideal cực đại là 
+    \[I_P:=\left\{f/g: f,g\in \Gamma(X),f(P)=0, g(P)\neq 0\right\}.\]
+\end{definition}
+\begin{definition}[Tính trơn]
+Cho $X$ là một đa tạp xạ ảnh và $P$ là một điểm trên $X$. Nếu chiều của không gian vectơ $I_P / I_P^2$ trên trường dư $\mathcal{O}_{X,P} / I_P$ bằng với đối chiều $\operatorname{codim}_X\{P\}$, ta nói rằng $P$ là \emph{trơn}. Nếu mọi điểm trên $X$ đều trơn, ta gọi $X$ là \emph{trơn}.
+\end{definition}
+
+\begin{definition}[Trường hàm]
+Cho $X \subset \mathbb{P}^n_{\bar{k}}$ là một đa tạp xạ ảnh trên $k$. \emph{Trường hàm} $\kappa(X)$ của $X$ là tập các thương số của hai đa thức thuần nhất $F, G \in k[x_0, \ldots, x_n]$ cùng bậc, trong đó hai thương số $F/G$ và $F'/G'$ được coi là bằng nhau trong $\kappa(X)$ khi và chỉ khi
+\[
+FG' - F'G \in I(X).
+\]
+Các phần tử của $\kappa(X)$ được gọi là các \emph{hàm hữu tỉ} trên $X$.
+\end{definition}
+
+\begin{proposition}
+Hai đường cong xạ ảnh trơn là đẳng cấu nếu và chỉ nếu trường hàm của chúng là đẳng cấu.
+\end{proposition}
+\begin{theorem}
+    Cho $R$ là một miền nguyên chính quy với trường các thương $K=\Frac(R)$, khi đó đồng cấu 
+    \[\Br(R)\to \Br(K),[A]\mapsto [A\otimes_R K]\]
+    là đơn cấu.
+\end{theorem}
+Do đó ta có một đơn cấu
+\[
+\operatorname{Br}(\mathcal{O}_{X,P}) \hookrightarrow \operatorname{Br}(\kappa(X)).
+\]
+Ứng với đơn cấu này, ta có thể xem \( \operatorname{Br}(\mathcal{O}_{X,P}) \) như là một tập con của \( \operatorname{Br}(\kappa(X)) \).
+
+Các phần tử của \( \operatorname{Br}(\kappa(X)) \) thuộc ảnh của \( \operatorname{Br}(\mathcal{O}_{X,P}) \) được gọi là \textit{không phân nhánh tại \(P\)}. Các phần tử còn lại được gọi là \textit{phân nhánh tại \(P\)}.
+
+\begin{definition}[Nhóm Brauer của đa tạp]
+    Cho $X$ là một đa tạp trơn, bất khả quy hình học trên trường $k$. Nhóm Brauer của $X$ được định nghĩa là nhóm con của $\Br(\kappa(X))$ chứa các phần tử không phân nhánh tại mọi $P\in X(\overline{k})$. Hay nói cách khác
+    \[\Br(X):=\bigcap_{P\in X(\overline{k})}\Br(\mathcal{O}_{X,P}).\]
+    với mỗi $\Br(\mathcal{O}_{X,P})$ là một nhóm con của $\Br(\kappa(X))$.
+\end{definition}
+% \begin{proposition}
+%     Cho $C$ là một đường cong trên bất khả quy trên một trường đóng đại số. Khi đó $\Br(C)=0$.
+% \end{proposition}
+
+\subsection{Cản trở Brauer-Manin}
+Cho $k$ là một 
+trường số. Tồn tại một phép nhúng $k\hookrightarrow k_v$ với $v$ là một chốn của $k$. Do đó với $X$ là một đa tạp trên $k$, nếu $X$ có điểm $k-$hữu tỷ thì nó cũng có điểm $k_v-$hữu tỷ. Tức
+\[X(k)\neq \emptyset \Rightarrow X(k_v)\neq \emptyset~\forall v\]
+Ta gọi các điểm hữu tỷ trên trường địa phương $k_v$ là \textit{điểm địa phương của $X$} và các điểm hữu tủ trên trường toàn cục $k$ là \textit{điểm toàn cục của $X$}.
+\begin{definition}
+    Cho $X$ là một đa tạp trên trường số $k$. Nếu điều kiện $X(k_v)\neq \emptyset$ với mọi chốn $v$ của $k$ kéo theo $X(k)\neq \emptyset$ thì $X$ được gọi là thoả mãn nguyên lý Hasse và ngược lại.
+\end{definition}
+\begin{definition}[Adele và điểm adelic]
+Cho $k$ là một trường số. \emph{Vành các adele} $\mathbb{A}_k$ là tập con của tích trực tiếp
+\[
+\prod_v k_v
+\]
+gồm các bộ $(x_v)$ sao cho $x_v$ là số nguyên đại số trong $k_v$ đối với mọi $v$, ngoại trừ hữu hạn $v$.
+
+Nếu $X$ là một đa tạp trên $k$, thì \emph{tập các điểm adelic} $X(\mathbb{A}_k)$ là tập con của
+\[
+\prod_v X(k_v)
+\]
+gồm các bộ $(P_v)$ với $P_v \in X(k_v)$ và có tọa độ là số nguyên đại số trong $k_v$ đối với hầu hết $v$.
+\end{definition}
+\begin{example}
+    Với $k=\Q$ thì $k_v=\Q_p,\mathcal{O}_v=\Z_p=\{x\in \Q_p:v_p(x)\geq 0\}$ hoặc $k_v=\R,\mathcal{O}_v=\Q$. 
+    
+    Mỗi phần tử của $\A_{Q}$ có dạng
+    \[(x_{\infty},x_2,x_3,x_5,x_7,x_{11},\ldots)\]
+    với $x_{\infty}\in \R, x_p \in \Q_p$ và hầu hết trừ ra một số hữu hạn các $p$ nguyên tố thì $x_p\in \Z_p$.
+
+    
+    Nếu $X$ là đường elliptic $y^2 = x^3 - x$, thì một điểm adelic là \[(P_v)_v = (P_{\infty},P_2,P_3,P_5,\ldots).\] với $P_v = (x_v, y_v) \in X(\mathbb{Q}_v)$, thỏa phương trình và nguyên đại số ở hầu hết $v$, tức $P_p \in X(\Z_p)$ hầu hết $p$. 
+\end{example}
+\begin{proposition}
+    Nếu $X$ là một đa tạp xạ ảnh thì $X(\A_k)=\prod_{v}X(k_v)$.
+\end{proposition}
+\begin{corollary}
+    Với $X$ là một đa tạp xạ ảnh thì $X(\A_k)\neq \emptyset \iff X(k_v)\neq \emptyset~\forall v$. Nói cách khác đa tạp xạ ảnh $X$ thoả mãn nguyên lý Hasse nếu $X(\A_k)\neq \emptyset$ kéo theo $X(k)\neq \emptyset$.
+\end{corollary}
+Do đó nguyên lý Hasse-Minkowski phát biểu cho dạng toàn phương, và nó thoả mãn nguyên lý Hasse.
+\begin{theorem}[Hasse-Minkowski]
+    Cho $X$ là một đa tạp xạ ảnh trên một trường số $k$ định nghĩa bởi một dạng toàn phương. Nếu $X(\A_k)\neq \emptyset$ thì $X(k)\neq \emptyset$.
+\end{theorem}
+\begin{proposition}
+    Cho $X$ là một đa tạp xạ ảnh định nghĩa bởi một đa thức trong với các hệ số trong $\Z$. Nếu $X(\Z/p^n\Z) = \emptyset$ với $n \geq 1$ nào đó thì $X(\Q_p)= \emptyset$.
+\end{proposition}
+\begin{proof}
+    Giả sử phản chứng tồn tại $P=(x_0:\cdots:x_k)\in X(\Q_p)$. Nhắc lại rằng, với mỗi $x\in \Q_p$, tồn tại $y\in \Z_p$ và $m\in \Z$ sao cho $x=p^my$, do đó ta có thể giả sử $P\in X(\Z_p)$. Ta xét các phương trình xác định $X$ và lấy modulo $p^n$ ta thu được nghiệm trong $X(\Z_p/p^n\Z_p)$, mà $\Z_p/p^n\Z_p\cong \Z/p^n\Z$ nên từ $P$ ta thu được một điểm trong $X(\Z/p^n\Z)$,  mâu thuẫn với giả thiết.
+\end{proof}
+\begin{proposition}
+Nếu $X(\mathbb{Z}/p^n\mathbb{Z}) = \varnothing$ với $n \ge 1$ thì $X(\mathbb{Q}_p) = \varnothing$.
+\end{proposition}
+Bây giờ, ta xét $X$ là một đa tạp xạ ảnh trơn, bất khả quy hình học, trên trường $k$. 
+\begin{proposition}
+    Cho $k\subset l$ là một mở rộng trường. Với mỗi $P\in X(l)$, tồn tại một đồng cấu nhóm
+    \[ev_P:\Br(X)\to \Br(l)\]
+    cảm sinh bởi đồng cấu vành $\mathcal{O}_{X,P}\to l$ định giá mỗi $f/g\in \mathcal{O}_{X,P}$ tại $P$. Mỗi lớp $\alpha\in \Br(X)$, ta ký hiệu ảnh của nó $ev_P(\alpha)$ bởi $\alpha(P)$.
+\end{proposition}
+\begin{proof}
+    Mỗi đồng cấu giữa hai vành giao hoán $f:R\to S$ cảm sinh một đồng cấu nhóm
+    \[f_*:\Br(R)\to \Br(S),~[A]\mapsto [A\otimes_R S].\]
+    Nên đồng câú $\mathcal{O}_{X,P}\to l$ cảm sinh một đồng cấu nhóm
+    \[\Br(\mathcal{O}_{X,P})\to \Br(l).\]
+    \begin{itemize}
+        \item Nếu $P\in X(\overline{k})$ thì $\Br(\mathcal{O}_{X,P})\leq \Br(X)=\bigcap_{P\in X(\overline{k})}\Br(\mathcal{O}_{X,P})$. Dẫn đến $\Br(X)$ chứa trong ảnh của phép nhúng
+        \[\phi:\Br(\mathcal{O}_{X,P})\hookrightarrow \Br(\kappa(X)).\]
+        Do đó ta có ánh xạ hạn chế
+        \[\Br(X)\hookrightarrow \Br(\mathcal{O}_{X,P}) \to \Br(l).\]
+
+        \item Nếu $P\in X(l)\setminus X(\overline{k})$ thì $\mathcal{O}_{X,P}\cong \kappa(X)$, vì ít nhất một toạ độ của $P$ là siêu việt trên $k$ và da đó mọi $F/G\in \kappa(X)$ với thoả mãn $G(P)\neq 0$. Mà $\Br(X)\leq \Br(\kappa(X))\cong \Br(\mathcal{O}_{X,P})$, ta thu được một hạn chế từ phép nhúng tự nhiên $\Br(X)\hookrightarrow \Br(\mathcal{O}_{X,P})$.
+    \end{itemize}
+\end{proof}
+\begin{Comment}
+    Với mỗi chốn $v$ của trường số $k$, ta có phép nhúng cũng như mở rộng trường $k\hookrightarrow k_v$. Còn theo \cref{prop:3.36} ta có đồng cấu nhóm $\Br(X)\to \Br(k_v)$ định giá mỗi lớp $\alpha\in\Br(X)$ tại mỗi điểm $P\in X(k_v)$ để thu được một lớp $\alpha(P)\in \Br(k_v)$. Kết hợp ánh xạ bất biến Hasse $inv_v:\Br(k_v)\to \Q/\Z$ cho ánh xạ bất biến địa phương
+    \[X(k_v)\xrightarrow{\alpha}\Br(k_v)\xrightarrow{inv_v}\Q/\Z.\]
+    Lại có $X(\A_k)=\prod_{v}X(k_v)$ nên ta thu được ánh xạ
+    \[X(\A_k)\to \oplus_{v}\Br(k_v)\xrightarrow{\sum_{v}inv_v}\Q/\Z\]
+    kết hợp các giá trị cục bộ $inv_v\alpha(P_v)$ cho mọi $v$ với điểm adele $(P_v)\in X(\A_k)$. Tổng $\sum_{v}inv_v\alpha(P_v)$ phản ánh sự cân bằng giữa các bất biến cục bộ.
+\end{Comment}
+Vì $X(k)\subset X(k_v)$ nên ta có phép nhúng $X(k)\hookrightarrow X(\A_k)$.
+\begin{proposition}
+    Cho $\alpha$ là một lớp trong $\Br(X)$. Khi đó $X(k)$ chứa trong hạt nhân của ánh xạ định giá adele, nghĩa là $\sum_vinv_v\alpha(P_v)=0$ với mọi $P=(P_v)\in X(k)$.
+\end{proposition}
+\begin{definition}
+    Cho $\alpha$ là một lớp trong $\Br(X)$ và $B\subset \Br(X)$. Ta định nghĩa
+    \[X(\A_k)^{\alpha}:=\{(P_v)\in X(\A_k):\sum_{v}inv_v\alpha(P_v)=0\},\]
+    \[X(\A_k)^{B}:=\{(P_v)\in X(\A_k):\sum_{v}inv_v\alpha(P_v)=0~\forall \alpha\in B\}.\]
+\end{definition}
+\begin{Comment}
+    Ta có $X(k)\subset X(\A_k)^{\alpha}$ với mọi $\alpha\in\Br(X)$. Do đó để chứng minh $X(k)=\emptyset$ ta có thể làm bằng cách tìm một tập con $B\subset \Br(X)$ sao cho $X(\A_k)^B=\emptyset$ mặc dù $X(\A_k)$ có thể không rỗng. Ý tưởng này dẫn đến cản trở Brauer-Manin.
+\end{Comment}
+\begin{definition}[Brauer--Manin obstruction]
+Giả sử $X$ là một đa tạp trơn, xạ ảnh, bất khả quy hình học trên một trường số $k$, và $B \subset \Br(X)$ là một tập con.  
+Nếu
+\[
+X(\mathbb{A}_k)^B = \varnothing 
+\quad\text{nhưng}\quad 
+X(\mathbb{A}_k) \neq \varnothing,
+\]
+ta nói rằng tồn tại một \emph{Brauer--Manin cản trở} đối với nguyên lý Hasse trên $X$ đến từ $B$.  
+Khi $B = \Br(X)$, ta chỉ đơn giản nói rằng tồn tại \emph{Brauer--Manin obstruction} đối với nguyên lý Hasse trên $X$.
+\end{definition}
+
+\begin{Comment}
+Bằng cách tìm một $B \subset \Br(X)$ sao cho $X(\mathbb{A}_k)^B = \varnothing$, ta đã tìm được một \emph{Brauer--Manin obstruction} cho đa tạp $X$.  
+Với một số đa tạp, có thể xác định $X(\mathbb{A}_k)^B$ ngay cả khi $B = \Br(X)$.
+
+\end{Comment}
+
+\begin{proposition}
+\label{prop:local-constancy}
+Giả sử $X$ là một đa tạp trơn trên một trường địa phương $k_v$ và $\alpha \in \Br(X)$.  
+Ánh xạ định giá
+\[
+\alpha : X(k_v) \longrightarrow \Br(k_v)
+\]
+là \emph{hằng cục bộ} đối với topo giải tích trên $X(k_v)$, tức là với topo cảm sinh từ topo của $k_v$ cùng với topo tích.
+\end{proposition}
+
+\begin{Comment}
+Điều này đảm bảo rằng giá trị $\alpha(P_v)$ chỉ thay đổi rời rạc khi $P_v$ di chuyển trong $X(k_v)$.  
+Nhờ đó, điều kiện
+\[
+\sum_v \mathrm{inv}_v \alpha(P_v) = 0
+\]
+là điều kiện đóng trong topo adelic, giúp việc loại bỏ các điểm adelic bằng điều kiện Brauer--Manin khả thi.
+\end{Comment}
+

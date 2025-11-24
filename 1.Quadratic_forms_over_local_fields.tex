@@ -1,0 +1,812 @@
+\section{Dạng toàn phương trên trường địa phương}
+\subsection{Dạng toàn phương}
+
+Xét $V$ là một không gian vector hữu hạn chiều trên trường $\F$, nếu không nhấn mạnh, ta coi $\F$ có đặc số khác 2.
+
+\begin{definition}
+    Một dạng toàn phương trên $V$ là một hàm 
+    \[Q:V\to \F\]
+    thoả mãn
+    \begin{enumerate}
+        \item $Q(cv)=c^2Q(v)$ với mọi $v\in V$ và $c\in \F$.
+
+        \item Dạng song tuyến tính tương ứng của $Q$ là 
+        \[B:V\times V\to \F,\quad (v,w)\mapsto \dfrac{1}{2}\left(Q(v+w)-Q(v)-Q(w)\right).\]
+    \end{enumerate}
+\end{definition}
+
+\begin{Comment}
+    \begin{enumerate}
+        \item $B$ là một dạng song tuyến tính đối xứng vì $B(v,w)=B(w,v)$.
+
+        \item $Q(v+w)=Q(v)+Q(w)+2B(v,w)$.
+
+        \item $\displaystyle Q(v_1+\ldots+v_n)=Q(v_1)+\ldots+Q(v_n)+2\sum_{i<j}B(v_i,v_j)$.
+
+        \item Nếu $B$ là một dạng song tuyến tính trên $V$ thì \[Q:V\to \F,\quad v\mapsto B(v,v)\] là dạng toàn phương trên $V$ tương ứng với $B$. 
+
+        \item Cố định cơ sở $\{e_1,\ldots,e_n\}$ của $V$ và xét đẳng cấu  
+        \[[~]:V\to \F^n,\quad v=\sum_{i=1}^{n}c_je_j\mapsto [v]=(c_1,\ldots,c_n)\]
+        ta được $Q(v)=B(v,v)=[v]\cdot A[v]$, với $a_{ij}=B(e_i,e_j)$.
+        
+        % Khi đó
+        % \[Q(x_1e_1+\ldots+x_ne_n)= \sum_{i=1}^{n}Q(e_i)x_i^2+2\sum_{i<j}B(e_i,e_j)x_ix_j=\sum_{i\leq j}a_{ij}x_ix_j.\]
+        
+        Để cho gọn ta viết
+        \[Q(x_1,\ldots,x_n)=x\cdot Ax\]
+        với $x=(x_1,\ldots,x_n)^t\in \F^n,~A=(a_{ij})$ được gọi là ma trận biểu diễn của và $\cdot$ là tích vô hướng trên $\F^n$.
+    \end{enumerate}
+\end{Comment}
+
+\begin{definition}
+    Số chiều của dạng toàn phương $Q$ trên $V$ là \[\dim(Q):=\dim(V)\] 
+    và biệt thức của $Q$ là \[\disc(Q):=\disc(B)=\det(B(e_i,e_j))\] 
+    với $B$ là dạng song tuyến tính tương ứng của $Q$ và $\{e_1,\ldots,e_n\}$ là một cơ sở bất kỳ của $V$.
+\end{definition}
+\begin{Comment}
+    Giả sử $A_1,A_2$ là các ma trận biểu diễn của $B$. Tồn tại $M\in \GL(n,\F)$ sao cho 
+    \[A_1=M^tA_2M.\]
+    Khi đó \[\det(A_1)=\det(M)^2\det(A_2).\]
+    Vì vậy biệt thức của $Q$ được định nghĩa tốt, cụ thể \[\disc(Q)=0 \text{ hoặc } \disc(Q) \in \F^{\times}/(\F^{\times})^2.\]
+    Ở đây quan hệ tương đương định nghĩa bởi 
+    \[\forall x,y \in \F,~x\sim y \iff \exists z\in \F^{\times}: x=yz^2.\]
+
+    Vì vậy \[Q(V)\setminus\{0\}\subset \F^{\times}/(\F^{\times})^2.\] 
+    Nói riêng,
+    \[1\in Q(V)\iff (\F^{\times})^2\subset Q(V).\]
+\end{Comment}
+
+\begin{definition}
+    Vector $v\in V$ được gọi là \textit{vector không} nếu $v\neq 0$ và $Q(v)=0$.
+\end{definition}
+\begin{proposition}
+    Mọi dạng toàn phương suy biến đều có vector không.
+\end{proposition}
+\begin{proof}
+    Giả sử $Q:V\to \F$ là một dạng toàn phương suy biến. Khi đó, dạng song tuyến tính đối xứng $B$ tương ứng với $Q$ là suy biến. Tồn tại $v\in V\setminus\{0\}: B(v,w)=0$ với mọi $w\in V$. Nói riêng $0=B(v,v)=Q(v)$, hay $v$ chính là một vector không của $Q$.
+\end{proof}
+\begin{Comment}
+    Để thuận tiện ta ký hiệu $v\perp_{B} w$ bởi $v\perp w$. 
+\end{Comment}
+\begin{proposition}
+    Cho $Q$ là một dạng toàn phương trên không gian vector $V$ và $B$ là dạng song tuyến tính đối xứng tương ứng với $Q$, với $V\neq \{0\}$ và $\Char(\F)\neq 2$. Khi đó 
+    \begin{enumerate}
+        \item $V$ có một cơ sở trực giao (hay $B-$trực giao).
+
+        \item Bất kỳ một cơ sở trực giao của không gian con không suy biến $U\subset V$ đều có thể mở rộng thành một cơ sở trực giao của $V$ và $V=U\oplus U^{\perp}$.
+
+        \item Giả sử $B$ không suy biến và $U\subset V$ là một không gian con không suy biến. Khi đó $U^{\perp}$ cũng là một không gian con không suy biến.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    Ta sẽ chứng minh bằng quy nạp theo $n=\dim(V)$.
+    \begin{enumerate}
+        \item Trường hợp $n=1$ là tầm thường. Vì vậy, ta xét trường hợp $n \geq 2$.
+
+        Nếu $B\equiv 0$ thì mọi cơ sở của $V$ đều là trực giao.
+
+        Nếu $B\neq 0$ thì tồn tại $v\in V\setminus\{0\}$ sao cho $B(v,v)\neq 0$, vì nếu ngược lại $B(v,v)=0 ~\forall v\in V$ thì \[B(v,w)=\dfrac{1}{2}\left(Q(v+w)-Q(v)-Q(w)\right)=0~\forall v,w\in V.\]
+        Vì vậy, ánh xạ tuyến tính $B_v:V\to \F, w\mapsto B(v,w)$ là khác $0$ và có 
+        \[\dim(\ker(B_v))=\dim(\F v)^{\perp}=\dim(V)-\dim(\F v)=n-1.\]
+        Theo quy nạp thì $(\F v)^{\perp}$ có một sơ sở trực giao. Hợp cơ sở này với $v \notin (\F v)^{\perp}$(vì $B_v(v)=B(v,v)\neq 0)$ cho ta một cơ sở trực giao của $V$.
+
+        \item Giả sử $U\subset V$ là một không gian con không suy biến với $B$. Khi đó $U^* \ni B_v|_U:U\to \F, u\mapsto B(v,u)$ là một đẳng cấu. Do đó tồn tại $u_0\in U$ sao cho $B(v,u)=B(u_0,u)~\forall u\in U$. Do đó $B(v-u_0,u)=0$, tức $v-u_0\in U^{\perp}$. Dẫn đến $v=(v-u_0)+u_0\in U^{\perp}+U$. Mặt khác, $U$ là không suy biến nên $U\cap U^{\times}=\{0\}$. Do đó \[V=U^{\perp}\oplus U\]
+        và bất kỳ một cơ sở trực giao của không gian con không suy biến $U\subset V$ đều có thể mở rộng thành một cơ sở trực giao của $V$.
+
+        \item Ta cần chứng minh $U^{\perp}$ không suy biến, tức chỉ ra $\forall v\in U^{\perp}\setminus\{0\}$ thì $B(v,w)\neq 0$ với $w\in U^{\perp}$ nào đó. Giả sử phản chứng, tồn tại $v\in U^{\perp}\setminus\{0\}$ sao cho $B(v,w)=0$ với mọi $w\in U^{\perp}$. Vì vậy $v\in U^{\perp}$, kết hợp với $v\perp U$ và $V=U\oplus U^{\perp}$ ta được $v\perp V$. Dẫn đến $v=0$, mâu thuẫn.
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}
+    Bất kỳ dạng toàn phương $Q$ trên không gian hữu hạn chiều $V$ (trên trường có đặc trưng khác 2) đều có thể chéo hóa.
+\end{corollary}
+
+\begin{Comment}
+\begin{itemize}
+    \item Với $\{e_1,\ldots,e_n\}$ là một cơ sở $B-$trực giao của $V$ thì 
+    \[Q\left(\sum_{i=1}^{n}x_ie_i\right)=\sum_{i=1}^{n}x_i^2Q(e_i)=\sum_{i=1}^{n}a_ix_i^2\quad \text{ với }a_i=Q(e_i).\]
+
+    Do đó, ma trận biểu diễn của $B$ (tương ứng với $Q$) là ma trận chéo $\diag(a_1,\ldots,a_n)$ và biệt thức của $Q$ là \[\disc(Q)=\prod_{i=1}^{n}a_i.\]
+    
+    \item Với mỗi $c\in Q(V)\setminus\{0\}$ thì tồn tại $v\in V\setminus\{0\}$ sao cho $Q(v)=c$. Khi đó, tồn tại một biểu diễn chéo của $V$ sao cho một trong những hệ số của biểu diễn là $c$. Thật vậy, ta mở rộng $\{v\}$ ta thu được cơ sở trực giao $\{e_1=v,\ldots,e_n\}$ của $V$ và thu được
+    \[Q\left(\sum_{i=1}^{n}x_ie_i\right)=  cx_1^2+(a_2x_2^2+\ldots+a_nx_n^2) \quad \text{ với }a_i=Q(e_i)\] 
+    Khi đó ta tách được $Q(x_1,\ldots,x_n)=cx_1^2+Q'(x_2,\ldots,x_n)$, với $Q'$ là dạng toàn phương mang thông tin về phần trực giao với $v$. Điều này thuận tiện cho chứng minh quy nạp và kiểm soát biệt thức $\disc(Q)$.
+    \end{itemize}
+\end{Comment}
+
+\begin{definition}
+    Dạng toàn phương $Q$ trên $\F-$không gian vector $V$ được gọi là \textit{phổ quát} nếu $Q(V)=\F$.
+\end{definition}
+\begin{example}
+    $Q(x,y)=x^2-y^2$ trên $V=\F^2$ là phổ quát trên $\F$ vì với mọi $a\in \F$ ta có
+    \[a=\left(\dfrac{a+1}{2}\right)^2-\left(\dfrac{a-1}{2}\right)^2=Q\left(\dfrac{a+1}{2},\dfrac{a-1}{2}\right).\]
+\end{example}
+
+\begin{proposition}
+    Với bất kỳ $a\in \F^{\times}$, dạng toàn phương $Q(x,y)=x^2-ay^2$ trên $V=\F^2$ có vector không nếu và chỉ nếu $a$ là bình phương 
+\end{proposition}
+\begin{proof}
+    Giả sử $a=c^2$ với $c\in \F^{\times}$ thì $(c,1)$ là một vector không của $Q$.
+
+    Ngược lại, giả sử $Q$ có một vector không là $(x_0,y_0)\neq (0,0)$ thì $x_0^2=ay_0^2$. Khi đó $x_0,y_0$ không đồng thời bằng $0$. Dẫn đến $a=\left(\dfrac{x_0}{y_0}\right)^2\in (\F^{\times})^2$.
+\end{proof}
+
+\begin{proposition}
+    Cho $Q$ là một dạng toàn phương không suy biến trên $V$. Nếu $Q$ có vector không thì $Q$ là phổ quát.    
+\end{proposition}
+\begin{proof}
+    Ta có thể giả sử $\dim(V)\geq 2$.
+    
+    Giả sử $v_0$ là một vector không của $Q$. Do tính không suy biến và tính tuyến tính của $Q$ nên tồn tại $z_0\in V$ sao cho $B(v_0,z_0)=1\neq 0$. Khi đó $v_0,z_0$ là độc lập tuyến tính và 
+    \[Q(av_0+z_0)=a^2Q(v_0)+Q(z_0)+2aB(v_0,z_0)=Q(z_0)+2a.\]
+    Dẫn đến $Q(av_0+z_0)=0 \iff a = \dfrac{-Q(z_0)}{2}$ hay $Q\left(\dfrac{-Q(z_0)}{2}v_0+z_0\right)=0$.
+
+    Đặt $w_0=\dfrac{-Q(z_0)}{2}v_0+z_0$ ta được $w_0,v_0$ là các vector không của $Q$, thoả mãn
+    \[Q(\alpha v_0+\beta w_0)= 2\alpha\beta B(v_0,w_0)=2\alpha\beta B(v_0,av_0+z_0)=2\alpha\beta(aB(v_0,v_0)+B(v_0,z_0))=2\alpha\beta.\]
+    Vì vậy, với mỗi $c\in \F$, tồn tại $\alpha=c/2,\beta=1$ và $w=\alpha v_0+\beta w_0 \in V$ sao cho $Q(v)=c$. Tức $Q$ là phổ quát.
+\end{proof}
+
+\begin{Comment}
+    Đặt $v_1=v_0+w_0/2$ và $v_2=v_0-w_0/2$ thì $Q(v_1)=1$ và $Q(v_2)=-1$. Dẫn đến $Q(xv_1+yv_2)=x^2-y^2$.
+\end{Comment}
+
+\begin{corollary}
+    Cho $Q(x_1,\ldots,x_n)$ là một dạng toàn phương không suy biến trên $\F^n$. Khi đó với mỗi $r\in \F^{\times}$ các khẳng định sau là tương đương
+    \begin{enumerate}
+        \item $Q(x_1,\ldots,x_n)=r$ có nghiệm trên $\F^n$.
+        \item $Q(x_1,\ldots,x_n)-rx_{n+1}^2$ có vector không trên $\F^{n+1}$.
+    \end{enumerate}
+\end{corollary}
+\begin{proof}
+    Giả sử $Q(x_1,\ldots,x_n)=r$ có nghiệm $(a_1,\ldots,a_n)\in \F^n$. Khi đó 
+    \[Q(a_1,\ldots,a_n)-rx_{n+1}^2=r-rx_{n+1}^2.\]
+    Dẫn đến $(a_1,\ldots,a_n,1)$ là một vector không của $Q(x_1,\ldots,x_n)-rx_{n+1}^2$.
+
+    Ngược lại, giả sử $(b_1,\ldots,b_n,b_{n+1})$ là một vector không của $Q(x_1,\ldots,x_n)-rx_{n+1}^2$, tức là
+    \[Q(b_1,\ldots,b_n)-rb_{n+1}^2=0.\]
+    Nếu $b_{n+1}=0$ thì $(b_1,\ldots,b_n)\neq 0$ và là một vector không của $Q(x_1,\ldots,x_n)$. Theo \cref{prop:1.10} $Q$ là phổ quát. Nói riêng thì $Q(x_1,\ldots,x_n)=r$ có nghiệm trên $\F^n$.
+
+    Nếu $b_{n+1}\neq 0$ thì 
+    \[r = \dfrac{Q(b_1,\ldots,b_n)}{b_{n+1}^2}=Q\left(\dfrac{b_1}{b_{n+1}},b_2,\ldots,b_{n-1}, \dfrac{b_n}{b_{n+1}}\right)\]
+    tức $Q(x_1,\ldots,x_n)=r$ có nghiệm trên $\F^n$.
+\end{proof}
+
+\begin{definition}
+    Cho $Q_i$ là các dạng toàn phương trên $V_i$, với $i=1,\ldots,r$. Khi đó 
+    \[Q(v_1,\ldots,v_r)=\sum_{i=1}^{r}Q_i(v_i)\]
+    là dạng toàn phương trên $W=\oplus_{i=1}^{r}V_i$.
+\end{definition}
+
+\begin{corollary}
+    Cho $Q_1,Q_2$ là các dạng toàn phương không suy biến trên $V$ và $Q$ là một dạng toàn phương trên $V\oplus V$, xác định bởi 
+    \[Q(v,w)=Q_1(v)-Q_2(w).\]
+    Khi đó $Q$ có vector không khi và chỉ khi tồn tại $k \in [Q_1(V)\cap Q_2(V)]\setminus\{0\}$.
+\end{corollary}
+\begin{proof}
+    Giả sử tồn tại $k \in [Q_1(V)\cap Q_2(V)]\setminus\{0\}$, tồn tại $v_0,w_0\in V$ sao cho \[Q_1(v_0)=k=Q_2(w_0).\]
+    Khi đó $(v_0,w_0)\neq (0,0)$  và $Q(v_0,w_0)=0$ nên $Q$ có một vector không trên $V\oplus V$ là $(v_0,w_0)$.
+
+    Ngược lại, giả sử $Q$ có một vector không trên $V\oplus V$.
+    \begin{itemize}
+        \item Xét trường hợp $Q_1$ có vector không $\alpha\neq 0$ thì $Q$ có vector không là $(\alpha,0)$.
+        Theo \cref{prop:1.10} thì $Q_1$ là phổ quát. Lại có $Q_2$ không suy biến nên tồn tại $w_0\in V\setminus\{0\}$ sao cho $Q_2(w_0)=c\neq 0$. Nhưng $Q_1$ là phổ quát, nên lại có $v_0\in V\setminus\{0\}$ sao cho $Q_2(v_0)=c$. Dẫn đến $(v_0,w_0)$ là một vector không của $Q$.
+
+        Lập luận tương tự với trường hợp $Q_2$ có vector không.
+
+        \item Xét trường hợp $Q_1,Q_2$ đều không có vector không, tức $Q_i(v)=0\iff v=0$. Giả sử $(\alpha,\beta)$ là một vector không của $Q$. Khi đó $Q_1(\alpha)=Q_2(\beta)=k \neq 0$. Hay 
+        tồn tại $k \in [Q_1(V)\cap Q_2(V)]\setminus\{0\}$.
+    \end{itemize}
+\end{proof}
+
+\begin{definition}
+    Dạng toàn phương $Q_1$ trên $V_1$ và $Q_2$ trên $V_2$ được gọi là tương đương nếu các dạng song tuyến tính của chúng là $B_1$ và $B_2$ là tương đương với nhau. Hay nói cách khác, tồn tại đẳng cấu tuyến tính $C:V_1\to V_2$ sao cho 
+    \[B_2(Cv,Cw)=B_1(v,w)~\forall v,w\in V_1.\]
+\end{definition}
+\begin{Comment}
+    $(V_1,Q_1)\cong (V_2,Q_2)$ khi và chỉ khi $ \exists C: V_1\xrightarrow\cong V_2$ sao cho $Q_2(Cv)=Q_1(v)~\forall v\in V_1$.
+
+    Hay nói cách khác, $Q_1\cong Q_2$ nếu tồn tại các cơ sở của $V_1$ và $V_2$ sao cho $Q_1,Q_2$ có đa thức thuần nhất của dạng toàn phương là giống nhau.
+\end{Comment}
+
+\begin{proposition}
+    Cho $Q_i$ là dạng toàn phương không suy biến trên không gian vector $V_i$ hai chiều, với $i=1,2$. Khi đó 
+    \[Q_1\cong Q_2\iff \disc(Q_1)\sim \disc(Q_2) \text{ và } \exists c\in \F^{\times}: c\in Q_1(V_1)\cap Q_2(V_2).\]
+\end{proposition}
+\begin{proof}
+    Giả sử $Q_1\cong Q_2$, khi đó $B_1\cong B_2$ và $A_1=M^tA_2M$ với $A_i$ là ma trận biểu diễn của dạng song tuyến tính $B_i$ trong một cơ sở nào đó của $V_i$ và $M\in \GL(2,\F)$.
+
+    Khi đó 
+    \[\disc(Q_1)=\det(A_1)=(\det M)^2\det(A_2)=\underbrace{\det(M)^2}_{\in (\F^{\times})^2}\disc(Q_2).\]
+    Dẫn đến $\disc(Q_1)\sim \disc(Q_2)$. Hơn nữa, tồn tại đẳng cấu $C:V_1\to V_2$ sao cho 
+    \[Q_2(V_2)=Q_2(CV_1)=\{Q_2(Cv):v \in V_1\}=\{Q_1(v):v\in V_1\}=Q_1(V_1).\]
+    Nói riêng, do $Q_1,Q_2$ không suy biến nên tồn tại $0\neq c\in c\in Q_1(V_1)\cap Q_2(V_2)$.
+
+    Ngược lại, giá sử $\disc(Q_1)\sim \disc(Q_2) \text{ và } \exists c\in \F^{\times}: c\in Q_1(V_1)\cap Q_2(V_2)$. 
+    
+    Đặt $c=Q(v_i)$ với $v_i\in V_i\setminus\{0\}$. Vì $\dim(V_i)=2$, ta có thể chọn được $w_i$ để $\{v_i,w_i\}$ là cơ sở của $V_i$. Khi đó 
+    \[Q_i(xv_i+yw_i)=Q_i(v_i)x^2+Q_i(w_i)y^2=cx^2+Q_i(w_i)y^2\]
+    và $\disc(Q_i)=cQ_i(w_i)\neq 0$ (vì $Q_i$ không suy biến). 
+
+    Mặt khác, $\disc(Q_1)\sim \disc(Q_2)$ nên tồn tại $a\in \F^{\times}$ sao cho $cQ_1(w_1)=a^2(cQ_2(w_2))$.
+
+    Vì vậy, với mọi $x,y\in \F$ thì
+    \[Q_1(xv_1+yw_1)=cx^2+Q_1(w_1)y^2=cx^2+a^2Q_2(w_2)y^2=Q_2(xv_2+ayw_2).\]
+    Từ đó $Q_1\cong Q_2$ qua đẳng cấu $V_1\to V_2, v_1\mapsto v_2, w_1\mapsto w_2$.
+\end{proof}
+
+\begin{definition}
+    Một mặt hyperbol là một dạng toàn phương hai chiều $Q$ trên $V$ mà $Q(xe_1+ye_2)=x^2-y^2$ với cơ sở $e_1,e_2$ nào đó của $V$.
+\end{definition}
+\begin{proposition}
+    Cho $Q$ là một dạng toàn phương trên $V$ hai chiều. Khi đó các khẳng định sau là tương đương
+    \begin{enumerate}
+        \item $Q$ là không suy biến và có vector không.
+
+        \item $Q$ là một mặt hyperbol.
+
+        \item $\disc(Q)\sim -1$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    \begin{enumerate}
+        \item $(1)\Rightarrow (2)$. Theo chứng minh của \cref{prop:1.10}, nếu $V$ không suy biến và chứa vector không thì $Q$ là phổ quát và $Q$ có hai vector không là $v_0,w_0$ mà nếu ta đặt $v_1=v_0+w_0/2$ và $v_2=v_0-w_0/2$ thì $Q(v_1)=1$ và $Q(v_2)=-1$. Dẫn đến $Q(xv_1+yv_2)=x^2-y^2$. Khi đó $V$ chứa một mặt hyperbol, mặt khác $V$ và mặt hyperbol trên có cùng chiều 2. Nên $V$ chính là một mặt hyperbol.
+
+        \item $(2)\Rightarrow (3).$ Giả sử $Q$ là một mặt hyperbol trên $V$. Khi đó $Q(xe_1+ye_2)=x^2-y^2$ với một cơ sở $e_1,e_2$ nào đó của $V$. Dẫn đến $\disc(Q)\sim -1$.
+
+        \item Vì $\disc(Q)\sim -1$ nên $\disc(Q)\nsim 0$ hay $Q$ là không suy biến. Vì thế tồn tại $v\in V$ sao cho $Q(v)=c\neq 0$. Mở rộng $\{v\}$ thành một cơ sở $\{v,w\}$ của $V$, ta được
+        \[Q(xv+yw)=Q(v)x^2+Q(w)y^2=cx^2+Q(w)y^2.\]
+        Khi đó 
+        \[-1\sim \disc(Q)=cQ(w)\iff Q(w)=-a^2/c\text{ với } a,c\in \F^{\times}.\]
+        Như thế $Q(av+cw)=0$ và $av+cw\neq 0$, tức $Q$ có một vector không.
+    \end{enumerate}
+\end{proof}
+
+\begin{proposition}
+    Nếu $Q$ là một dạng toàn phương không suy biến và có vector không trên $V$. Khi đó $V=H\oplus^{\perp}W$ với $H$ là một mặt hyperbol và $W$ là một không gian con không suy biến.
+\end{proposition}
+\begin{proof}
+    Vì $Q$ không suy biến và có vector không nên theo \cref{prop:1.10} $V$ chứa một mặt hyperbol $H$. Mặt khác, $H$ là không suy biến nên theo \cref{prop:1.5} thì $V=H\oplus H^{\perp}$ và $W:=H^{\perp}$ cũng là không suy biến.
+\end{proof}
+
+\subsection{Trường địa phương}
+Nếu không nhấn mạnh, ta ký hiệu $\F$ là \textit{một trường hữu hạn} và $K$ là \textit{trường đầy đủ} tương ứng với giá trị tuyệt đối phi acsimet.
+
+Ký hiệu
+\begin{itemize}
+    \item $\mathcal{P}$ là tập hợp các số nguyên tố.
+    
+    \item Vành nguyên của $K$ là $ \mathcal{O}=\{x\in K:|x|\leq 1\}$.
+
+    \item Nhóm đơn vị của nó, $\mathcal{O}^{\times}=\{x\in K: |x|=1\}$.
+
+    \item Và ideal cực đại $\mathfrak{m}=\{x\in K:|x|<1\}=\mathcal{O}\setminus\mathcal{O}^{\times}$.
+\end{itemize}
+\begin{example}
+    \begin{enumerate}
+        \item Xét $K=\Q_p$ thì $\mathcal{O}=\Z_p$ và $\mathfrak{m}=p\Z_p$. Hơn nữa, $\mathcal{O}/\mathfrak{m}=\Z_p/p\Z_p\cong \Z/p\Z\cong \Z/p$.
+
+        \item Xét $K = F((X))$, trường các chuỗi Laurent hình thức theo biến $X$ trên trường $F$. 
+        
+        Gán
+        $\ord\left(\sum a_n X^n\right)$
+        là chỉ số nhỏ nhất $n$ sao cho $a_n \neq 0$, và đặt $\ord(0) = \infty$.
+        
+        Chọn một hằng số $c \in \mathbb{R}_{>1}$, và định nghĩa
+        $|f| = c^{-\ord(f)}$
+        với mọi $f \in F((X))$.
+        Khi đó 
+        \[\mathcal{O}=F[[X]],\quad \mathfrak{m}=(X),\quad \mathcal{O}/\mathfrak{m}=F[[X]]/(X)\cong F.\]
+
+        \item Với mọi $r \in \mathbb{Q}$, ta định nghĩa giá trị tuyệt đối $p$-adic như sau:
+        \[
+        |r|_p =
+        \begin{cases}
+        p^{-\ord_p(r)}, & \text{nếu } r \in \mathbb{Q}^\times,\\
+        0, & \text{nếu } r = 0.
+        \end{cases}
+        \]
+        
+        Giá trị tuyệt đối vô hạn được định nghĩa bởi:
+        \[
+        |r|_{\infty} = |r| \quad \text{trong } \mathbb{R}.
+        \]
+        
+        \vspace{1em}
+        
+        \item Gọi $q = \#\F$ là số phần tử của một trường hữu hạn. Với $f \in \F(T)$, ta định nghĩa
+        \[
+        |f|_{\pi} =
+        \begin{cases}
+        (q^{\deg(\pi)})^{-\ord_{\pi}(f)}, & \text{nếu } f \in \F(T)^\times, \\
+        0, & \text{nếu } f = 0,
+        \end{cases}
+        \]
+        trong đó $\pi$ là một đa thức monic (đơn khởi, bất khả quy) trong $\F(T)$ và $\ord_{\pi}(f)$ là số mũ của $\pi$ trong phân tích của $f$.
+        
+        Ngoài ra, còn tồn tại một giá trị tuyệt đối khác trên $\F(T)$, được định nghĩa bởi:
+        \[
+        |f|_{\infty} =
+        \begin{cases}
+        q^{\deg(f)}, & \text{nếu } f \in \F(T)^\times, \\
+        0, & \text{nếu } f = 0.
+        \end{cases}
+        \]
+    \end{enumerate}
+\end{example}
+
+\begin{theorem}
+    \begin{enumerate}
+        \item Với mỗi $r\in \Q^{\times}$ thì $|r|_v\neq 1$ hầu hết trừ ra một số hữu hạn $v \in \mathcal{P}\cup\{\infty\}$ và 
+        \[\prod_{v}{|r|_v}=1.\]
+
+        \item Với mỗi $f\in \mathbb{F}(T)^{\times}$ thì $|f|_v\neq 1$ hầu hết trừ ra một số hữu hạn $v \in \mathcal{P}\cup\{\infty\}$ và 
+        \[\prod_{v}{|f|_v}=1.\]
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}
+        \item Giả sử $r=\pm \prod_{i=1}^{n}p_i^{e_i}$ với các $p_i$ nguyên tố phân biệt. Khi đó
+        \[\prod_{p_i}|r|_{p_i}=\prod_{i=1}^{n}p_i^{-e_i}\]
+        và $|r|_p=1$ với $p\neq p_i$ và $|r|_{\infty}=\prod_{i=1}^{n}p_i^{e_i}$. Vì vậy $\prod_{v}{|r|_v}=1$.
+
+        \item Đặt $q=\#\F$ và viết $f=c\prod_{i=1}^{n}\pi_i^{e_i}$, với $\pi_i$ là các đa thức monic và $c\in \F^{\times}$. Vì \[\deg(f)=e_1\deg(\pi_1)+\ldots+e_n\deg(\pi_n)\] nên
+        \[\prod_{\pi_i}|f|_{\pi_i}=q^{-e_1deg(\pi_1)}\ldots q^{-e_mdeg(\pi_n)},\]
+        \[|f|_{\pi}=1 \text{ với } \pi \neq \pi_i \text{ và } |f|_{\infty}=q^{deg(f)}.\]
+        Vì vậy $\prod_{v}|f|_v=1$.
+    \end{enumerate}
+\end{proof}
+
+\begin{definition}
+    Một trường địa phương là trường đầy đủ tương ứng với giá trị tuyệt đối rời rạc (phi acsimet) và có trường thặng dư hữu hạn.
+\end{definition}
+
+Cố định một phần tử \emph{uniformizer} $\pi$ và một tập $S$ đại diện cho các lớp trong $\mathcal{O}/\mathfrak{m}$ (trong đó $0$ được dùng để đại diện cho lớp $0$). Khi đó 
+\begin{enumerate}
+    \item Với $x \in \mathcal{O}$ đều có một khai triển $\pi$-adic duy nhất:
+\[
+x = c_0 + c_1\pi + c_2\pi^2 + \ldots
+\]
+với $c_i \in S$, và các hệ số $c_i$ được xác định duy nhất bởi $x$ (vì $S$ đã được cố định!).
+
+    \item Với $x \in K\setminus\mathcal{O}$ thì $\operatorname{ord}_\pi(x) < 0$. Khi đó tồn tại một số nguyên $m \geq 1$ sao cho
+\[
+\operatorname{ord}_\pi(x) = -m.
+\]
+Suy ra:
+\[
+\operatorname{ord}_\pi(x \pi^m) = \operatorname{ord}_\pi(x) + \operatorname{ord}_\pi(\pi^m) = -m + m = 0.
+\]
+Nghĩa là $y= x \pi^m \in \mathcal{O}^\times \subseteq \mathcal{O}$ hay $x = \pi^{-m}y$. Dẫn đến khai triển $\pi-$adic của $x$ có dạng
+\[
+x = c_0\pi^{-m} + c_1\pi^{-m+1} + \ldots + c_{m-1}\pi^{-1} + c_m + c_{m+1}\pi + \ldots
+\]
+với $c_i \in S$, và các hệ số $c_i$ cũng được xác định duy nhất bởi $x$.
+\end{enumerate}
+
+\begin{theorem}
+    Cho $K$ là một trường đầy đủ tương ứng với một giá trị tuyệt đối phi acsimet không tầm thường. Khi đó các khẳng định sau là tương đương
+    \begin{enumerate}
+        \item $K$ là compact địa phương, tức mọi điểm của $K$ đều có một lân cận compact.
+        \item $\mathcal{O}$ là compact.
+        \item $K$ là một trường địa phương.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    \begin{itemize}
+        \item $(1)\Rightarrow (2).$ Giả sử $K$ là compact địa phương. Gọi $A$ là một lân cận compact của $0$. Chọn $\alpha\in\mathcal{O}$ sao cho $0<|\alpha|<1$. Khi đó $\alpha^n\to 0$ khi $n\to \infty$. Vì $A$ là một lân cận của $0$ nên tồn tại $n$ đủ lớn sao cho \[\alpha^n\mathcal{O}=\{x:|x|\leq |\alpha|^n\}\subset A.\]
+        Mặt khác, $\alpha^n\mathcal{O}$ cũng là một tập con đóng của $A$ và do đó là compact.
+
+        Từ đó, định nghĩa ánh xạ 
+        \[g:\alpha^n\mathcal{O}\to \mathcal{O}, x\mapsto x\alpha^{-n}\]
+        là một đồng phôi. Từ đó $\mathcal{O}$ là compact.
+
+        \item $(2)\Rightarrow (1).$ Lấy bất kỳ $a\in K$. Vì $\mathcal{O}$ là một lân cận compact của $0$ và ánh xạ $x\mapsto x+a$ là một đồng phôi trên chính $K$ nên $a+\mathcal{O}$ là một lân cận compact của $a$.
+
+        \item $(2)\Rightarrow (3).$ Ta có ideal $\mathfrak{m}$ là mở trong $\mathcal{O}$, nên các lớp kề $x+\mathfrak{m}$ là một phủ mở của $\mathcal{O}$. Mà $\mathcal{O}$ compact nên tồn tại một phủ con hữu hạn gồm các lớp kề nói trên. Dẫn đến $\mathcal{O}/\mathfrak{m}$ là hữu hạn.
+
+        Tiếp theo, giả sử phản chứng $|K^{\times}|$ không rời rạc. Khi đó tồn tại một dãy trong $\mathcal{O}$ thoả mãn 
+        \[|x_1|<|x_2|<\ldots<1,\quad \text{ với } |x_i|\to 1 \text{ khi } i\to \infty.\]
+        Vì $\mathcal{O}$ compact, nên tồn tại một dãy con hội tụ. Giả sử điểm hội tụ đó là $x$ thì $|x|=1$. Vì vậy, nếu $|x-x_i|<1$ thì $|x_i|=1$. Mặt khác $|x_i|<1$ với mọi $i$, điều này dẫn đến mâu thuẫn.
+
+        \item $(3)\Rightarrow (2)$. Do $K$ là một không gian metric, nên để chỉ ra $\mathcal{O}$ là compact, ta chỉ cần chứng minh $\mathcal{O}$ là compact dãy. Đặt $S$ là tập các đại diện của các lớp kề của $\mathfrak{m}$ và $\pi$ là một phần tử uniformizer. Gọi $(A_n)$ là một dãy vô hạn trong $\mathcal{O}$. Vì $S$ hữu hạn, nên tồn tại vô số phần tử của dãy $(A_n)$ có cùng hệ số $c_0$ trong khai triển $\pi-$adic. Tương tự, trong số các phần tử có cùng hệ số đầu $c_0$ lại có vô hạn các phần tử có cùng hệ số $c_1$ trong khai triển $\pi-$adic. Lặp lại lập luận trên, ta sẽ thu được $(A_n)$ chứa một dãy Cauchy mà hội tụ đến một phần tử trong $\mathcal{O}$ vì $K$ là đầy đủ và $\mathcal{O}$ đóng trong $K$.
+    \end{itemize}
+\end{proof}
+
+% \begin{theorem}
+%     Trường địa phương hoặc là một mở rộng hữu hạn của $\Q_p$ hoặc của $\F((X))$ với $\F$ là một trường hữu hạn.
+% \end{theorem}
+% \begin{proof}
+% Giả sử trước tiên rằng $F$ là một trường có đặc trưng hữu hạn. Khi đó $R/P$ có cùng đặc trưng. Xét tập
+% \[
+% \Lambda = \{ \zeta_1, \zeta_2, \dots, \zeta_{N_P} \},
+% \]
+% gồm các phần tử trong $F$ sao cho $\zeta_i^{N_P} = \zeta_i$. Vì $N_P$ là một lũy thừa của đặc trưng của $F$, suy ra $\Lambda$ là một trường con hữu hạn của $F$.
+
+% Lấy $\pi \in P$ sao cho $P = (\pi)$. Ta đã biết rằng mọi phần tử của $F$ có thể biểu diễn duy nhất dưới dạng
+% \[
+% x = \sum_{j \geq k} \alpha_j \pi^j, \quad \text{với } \alpha_j \in \Lambda.
+% \]
+% Do đó,
+% \[
+% F = \Lambda((\pi)).
+% \]
+
+% \medskip
+
+% Giờ giả sử $F$ có đặc trưng bằng $0$. Khi đó $F$ chứa $\mathbb{Q}$ và định giá là phi tầm thường trên $\mathbb{Q}$ vì $R/P$ là hữu hạn, nên $\mathbb{Z} \cap P \ne 0$. Do đó $F$ chứa $\mathbb{Q}_p$ với một số nguyên tố $p$ nào đó.
+
+% Gọi $\Lambda$ là như trên, và đặt $F_0 = \mathbb{Q}_p(\Lambda)$. Khi đó $F_0$ thỏa mãn các điều kiện của Bổ đề 2, nên
+% \[
+% F = F_0((\pi)),
+% \]
+% và do đó $F$ là một phần mở rộng đại số của $F_0$.
+
+% Suy ra $F$ là một phần mở rộng đại số hữu hạn của $\mathbb{Q}_p$.
+% \end{proof}
+
+
+\subsection{Dạng toàn phương trên trường địa phương}
+Xét $K$ là một trường địa phương với đặc số khác 2 và $\pi$ là một phần tử uniformizer của $K$.
+\begin{proposition}
+    Cho $Q$ là một dạng toàn phương không suy biến trên $K$. Khi đó, tồn tại một cơ sở mà 
+    \[Q(x_1,\ldots,x_n)=a_1x_1^2+\ldots+a_rx_r^2+\pi(a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2)\]
+    với các $a_i \in \mathcal{O}^{\times}$.
+\end{proposition}
+\begin{proof}
+    Vì $Q$ là không suy biến nên 
+    \[Q(x_1,\ldots,x_n)=\sum_{i=1}^{n}a_i'x_i'^2\]
+    trong một cơ sở trực giao nào đó của $V$, với $a_i'\in K^{\times}$. 
+    
+    Khi đó $a_i'=\pi^{2e_i}a_i$ hoặc $a_i'=\pi^{2e_i+1}a_i$ với $a_i\in \mathcal{O}^{\times}$.
+
+    Bằng cách sắp xếp lại chỉ số, ta thu được $Q$ có dạng
+    \[Q(x_1,\ldots,x_n)=a_1x_1^2+\ldots+a_rx_r^2+\pi(a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2).\]
+\end{proof}
+\begin{definition}
+    Vector $(\alpha_1,\ldots,\alpha_n)\in \mathcal{O}^n$ được gọi là \textit{nguyên sơ} nếu ít nhất một trong những $\alpha_i$ là khác không trong trường thặng dư.
+\end{definition}
+\begin{lemma}
+    Nếu $v=(\alpha_1,\ldots,\alpha_n)\in K^n \setminus\{0\}$ thì tồn tại $c\in K^{\times}$ sao cho $cv$ là nguyên sơ.
+\end{lemma}
+\begin{proof}
+    Vì $v\neq 0$ nên tồn tại $i_0\in 1,\ldots,n$ sao cho $|a_{i_0}|=\max_{1\leq n\leq n}|\alpha_i|>0$. Khi đó $\dfrac{1}{|\alpha_{i_0}|}v$ là nguyên sơ vì $\left|\dfrac{\alpha_i}{\alpha_{i_0}}\right|\leq 1$ với mọi $i$ và $\dfrac{\alpha_{i_0}}{\alpha_{i_0}}=1$.
+\end{proof}
+\begin{proposition}
+    Mọi dạng toàn phương trên một trường địa phương bất kỳ mà có một vector không thì cũng như có một vector không nguyên sơ.
+\end{proposition}
+\begin{proof}
+    Giả sử dạng toàn phương $Q$ trên trường địa phương $K$ có một vector không là $v$. Khi đó tồn tại $c\in K^{\times}$ sao cho $cv$ là nguyên sơ. Hơn nữa, $Q(cv)=c^2Q(v)=c^2\cdot 0=0$.
+\end{proof}
+\begin{proposition}
+    Khi $K$ là một trường địa phương có trường thặng dư có đặc số nguyên tố lẻ. Khi đó phương trình
+    \[a_1x_1^2+\ldots+x_rx_r^2+\pi(a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2)=0\]
+    với các $a_i\in \mathcal{O}^{\times}$ có nghiệm không tầm thường trên $K$ nếu và chỉ nếu ít nhất một trong các phương trình sau có nghiệm không tầm thường trên $K$
+    \[a_1x_1^2+\ldots+x_rx_r^2=0,\]
+    \[a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2=0.\]
+\end{proposition}
+
+\begin{proof}
+    $\Rightarrow$ là hiển nhiên.
+
+    $\Leftarrow$. Đặt $Q_1(x_1,\ldots,x_r)=a_{1}x_{1}^2+\ldots+a_rx_r^2$ và $Q_2(x_{r+1},\ldots,x_n)=a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2$. Giả sử $Q=0$ có nghiệm không tầm thường $(\alpha_1,\ldots,\alpha_n)$ trên $K$. Theo Mệnh đề 1.26, ta có thể giả sử các $\alpha_i\in \mathcal{O}$ và ít nhất một trong các $\alpha_i$ thuộc $\mathcal{O}^{\times}$. 
+    
+    Nếu $\alpha_i\not\equiv 0\mod \pi$ với $i\leq r$ nào đó. Khi đó 
+    \[Q_1(\alpha_1,\ldots,\alpha_r) \equiv 0 \mod \pi\]
+    và
+    \[\dfrac{\partial Q_1}{\partial x_i}(\alpha_1,\ldots,\alpha_r)=2a_i\alpha_i \not\equiv 0 \mod \pi.\]
+    Dẫn đến $Q_1=0$ tồn tại một nghiệm không tầm thường trên $K$.
+
+    Nêú $\pi\mid \alpha_i$ với mọi $1\leq i\leq r$ thì ít nhất một trong các $\alpha_{r+1},\alpha_n$ phải thuộc $\mathcal{O}^{\times}$. Hơn nữa, \[Q_1(\alpha_1,\ldots,\alpha_r)\equiv 0 \mod \pi^2\] 
+    Khi đó 
+    \[a_{1}\alpha_{1}^2+\ldots+a_r\alpha_r^2+\pi(a_{r+1}\alpha_{r+1}^2+\ldots+a_n\alpha_n^2) \equiv 0 \mod \pi^2\]
+    nếu
+    \[Q_2(\alpha_{r+1},\ldots,\alpha_n)\equiv 0\mod \pi.\]
+    Không mất tổng quát, giả sử $\alpha_{r+1} \in \mathcal{O}^{\times}.$ Khi đó 
+    \[\dfrac{\partial Q_2}{\partial x_{r+1}}\not\equiv 0\mod \pi.\]
+    Dẫn đến $Q_2$ có một nghiệm không tầm thường trên $K$.
+\end{proof}
+\begin{proposition}
+    Khi $K$ có trường thặng dư đặc số lẻ và $\alpha,\beta,\gamma \in \mathcal{O}^{\times}$ thì dạng toàn phương $\alpha x^2+\beta y^2+\gamma z^2$ có vector không trên $K^3$.
+\end{proposition}
+\begin{proof}
+    Đặt $q=\# \mathcal{O}/\mathfrak{m}$ thì $q$ lẻ. Xét phương trình
+    \[\alpha x^2=-\beta y^2-\gamma z^2 \mod \pi.\]
+    Với $z=1$ thì cả hai vế của phương trình đồng dư trên đều nhận $(q+1)/2$ giá trị khi $x,y \in \mathcal{O}/\mathfrak{m}$. Do đó, với $x_0,y_0\in \mathcal{O}/\mathfrak{m}$ nào đó, cả hai vế bằng nhau. Hơn nữa, do $\pi$ không chia hết cả $x_0$ và $y_0$ vì $\gamma \not\equiv 0\mod \pi$. Khi đó
+    \[x_0^2\equiv -(\beta/\alpha) y_0^2-(\gamma/\alpha) \mod \pi\]
+    vì $\alpha$ khả nghịch theo modulo $\pi$. Thế nên, theo bổ đề Hensel thì tồn tại nghiệm $\overline{x_0}$ cho đa thức
+    \[X^2-(-(\beta/\alpha) y_0^2-(\gamma/\alpha) ).\]
+    Vậy $(\overline{x_0},y_0,1)$ là một vector không của $\alpha x^2+\beta y^2+\gamma z^2.$
+\end{proof}
+\begin{corollary}
+    Dạng toàn phương $x^2+y^2+z^2$ có vector không trên bất kỳ trường địa phương nào có trường địa phương đặc số lẻ.
+\end{corollary}
+\begin{corollary}
+    Khi $K$ có trường thặng dư đặc số lẻ thì mọi dạng toàn phương trên $K$ có số chiều ít nhất 5 đều có vector không.
+\end{corollary}
+\begin{proof}
+    Vì bất kỳ một dạng toàn phương suy biến nào đều có vector không nên ta chỉ cần xét những dạng toàn phương $Q$ không suy biến. 
+
+    Ta viết $Q$ dưới dạng $Q=Q_1+\pi Q_2$ với $Q_1,Q_2$ là các dạng toàn phương dạng chéo với hệ số trên $\mathcal{O}^{\times}$. Vì $\dim(Q)\geq 5$ nên ít nhất một trong $Q_1$ và $Q_2$ có số chiều ít nhất 3. Giả sử $Q_1$ có số chiều ít nhất 3, khi đó theo Mệnh đề 1.28 thì $Q_1$ có vector không và do đó $Q$ có vector không. Lập luận tương tự nếu $\dim(Q_2)\geq 3$. 
+\end{proof}
+\begin{proposition}
+    Nếu $K$ là một trường $2-$adic thì dạng toàn phương 
+    \[Q(x_1,\ldots,x_n)=a_1x_1^2+\ldots+x_rx_r^2+\pi(a_{r+1}x_{r+1}^2+\ldots+a_nx_n^2)\]
+    có vector không nếu và chỉ nếu phương trình
+    \[Q\equiv 0 \mod 4\pi^2\]
+    có nghiệm nguyên sơ.
+\end{proposition}
+\begin{proof}
+    Đặt $n=\dim(Q)$.
+
+    Giả sử $Q(\alpha_1,\ldots,\alpha_n)\equiv 0\mod 4\pi^2$ với $\alpha_i \in \mathcal{O}$ và ít nhất một trong các $\alpha_i\in\mathcal{O}^{\times}$. 
+    
+    Nếu $\alpha_i\not\equiv 0\mod \pi$ với $i\leq r$ nào đó. Khi đó
+    \[\dfrac{\partial Q}{\partial x_i}(\alpha_1,\ldots,\alpha_n)=2a_i\alpha_i\not\equiv 0 \mod 2\pi.\]
+    Do đó
+    \[|Q(\alpha_1,\ldots,\alpha_n)|\leq |4\pi^2|<|4|=\left|\dfrac{\partial Q}{\partial x_i}(\alpha_1,\ldots,\alpha_n)\right|^2,\]
+    vì vậy $Q$ có vector không.
+    
+    Nếu $\pi\mid \alpha_i$ với mọi $1\leq i\leq r$, ta đặt $\alpha_i= \pi\beta_i$. Khi đó
+    \[\pi^2\sum_{i=1}^{r}a_i\beta^i+\pi\sum_{i=r+1}^{n}a_i\alpha_i^2\equiv 0 \mod 4\pi^2\]
+    hay 
+    \[\pi\sum_{i=1}^{r}a_i\beta^i+\sum_{i=r+1}^{n}a_i\alpha_i^2\equiv 0 \mod 4\pi\]
+    với ít nhất một trong những $\alpha_{r+1},\ldots,\alpha_n$ thuộc $\mathcal{O}^{\times}$.
+
+    Lập luận tương tự thì dạng toàn phương 
+    \[(1/\pi) Q(\pi x_1,\dots,\pi x_r, x_{r+1},\ldots,x_n)\]
+    cũng có vector không, và do đó $Q$ cũng vậy.
+\end{proof}
+\begin{corollary}
+    Cho $K$ là một trường 2-adic. Khi đó phương trình \[a_1x_1^2+\ldots+a_nx_n^2=0,\quad a_i\in \mathcal{O}^{\times}\]
+    có nghiệm không tầm thường nếu và chỉ nếu phương trình 
+    \[a_1x_1^2+\ldots+a_nx_n^2 \equiv 0 \mod 4\pi\]
+    có nghiệm nguyên sơ.
+\end{corollary}
+\begin{example}
+    Phương trình đồng dư trong $\Z_2$
+    \[x^2+y^2+z^2\equiv 0 \mod 8\mathbb{Z}_2.\]
+    không có nghiệm nguyên sơ. Vì vậy, dạng toàn phương $x^2+y^2+z^2$ không có nghiệm không trong $\Q_2^3$.
+\end{example}
+
+\subsection{Ký hiệu Hilbert}
+Xét $K$ là trường địa phương có đặc số khác 2.
+\begin{definition}
+    Với $a,b\in K^{\times}$, khi đó kí hiệu Hilbert của $a$ và $b$ là 
+    \[(a,b)_K=\begin{cases}1 \quad \text{ nếu } b=x^2-ay^2 \text{ với } x,y \in K \text{ nào đó }\\-1\quad \text{ngược lại}\end{cases}\]
+\end{definition}
+\begin{proposition}
+    Với $a,b,c \in K^{\times}$ thì
+    \begin{enumerate}
+        \item $(a,b^2)=1$.
+        \item $(a,-a)_K=1$.
+        \item $(1,b)_K=1$.
+        \item $(a,bc^2)_K=(ac^2,b)_K=(a,b)_K$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    \begin{enumerate}
+        \item $b^2= b^2-a\cdot 0^2$.
+        \item Vì $-a=0^2-a\cdot 1^2$, nên $(a,-a)=1$.
+
+        \item Vì $b = \left(\dfrac{b+1}{2}\right)^2-1\cdot \left(\dfrac{b-1}{2}\right)^2$, nên $(1,b)=1$.
+
+        \item Vì $c\in K^{\times}$ nên 
+        \[x^2-ay^2=b\iff (cx)^2-a(cy)^2=bc^2\]
+        và \[x^2-ay^2=b\iff x^2-(ac^2)\cdot (y/c)^2=b.\]
+    \end{enumerate}
+\end{proof}
+\begin{example}
+    Với $a,b\in \R^{\times}$ thì 
+    \[(a,b)_{\R}=\begin{cases}1 \quad \text{nếu }a>0 \text{ hoặc } b>0\\-1\quad \text{nếu } a,b<0.\end{cases}\]
+\end{example}
+\begin{proposition}
+    Với $F$ là một trường bất kỳ và $a\in F^{\times}$ thì
+    \[A=\{x^2-ay^2\neq 0:x,y\in F\}\leq F^{\times}.\]
+\end{proposition}
+\begin{proof}
+    Nếu $a = c^2\in (F^{\times})^2$ thì $Q(x,y)=x^2-ay^2$ là phổ quát (theo \cref{prop:1.9}). Do đó $A=F^{\times}$.
+
+    Nếu $a$ không là bình phương trong $F^{\times}$ thì $F(\sqrt{a})$ là mở rộng bậc hai của $F$. Khi đó
+    \[A= N_{F(\sqrt{a})/F}(F(\sqrt{a})^{\times} \leq F^{\times}.\]
+\end{proof}
+\begin{proposition}
+    Cho $F$ là một trường đặc số khác 2 và $a,b\in F^{\times}$. Khi đó các khẳng định sau là tương đương
+    \begin{enumerate}
+        \item $ax^2+by^2-z^2$ có vector không.
+
+        \item $x^2-ay^2-bz^2+abt^2$ có vector không.
+
+        \item $(a,b)=1$, tức tồn tại $x,y\in F$ sao cho $b=x^2-ay^2$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    Nếu $a$ là bình phương trong $F^{\times}$ thì $(1),(2)$ là tầm thường. Hơn nữa, $x^2-ay^2$ khi đó là phổ quát, do đó $(3)$ thoả mãn. Do đó ta chỉ cần xét $a$ không là bình phương trong $F^{\times}$.
+    \begin{enumerate}
+        \item $(1)\Rightarrow (2)$. Nếu $ax^2+by^2-z^2$ có vector không là $(x_0,y_0,z_0)$ thì $x^2-ay^2-bz^2+abt^2$ có vector không là $(z_0,x_0,y_0,0)$.
+
+        \item $(2)\Rightarrow (3)$. Giả sử $x^2-ay^2-bz^2+abt^2$ có vector không là $(x_0,y_0,z_0,t_0)$, tức là $x_0^2-ay_0^2=b(z_0^2-at_0^2)$. Do $a\notin (F^{\times})^2$ nên $x_0^2-ay_0^2, z_0^2-at_0^2\neq 0$ và thuộc nhóm con $A=\{x^2-ay^2\neq 0:x,y\in F\}$ của $F^{\times}$. Dẫn đến $b =(z_0^2-at_0^2)(x_0^2-ay_0^2)^{-1} \in A$, tức tồn tại $x,y \in F$ sao cho $b=x^2-ay^2$, hay $(a,b)=1$.
+
+        \item $(3)\Rightarrow (1)$. Giả sử $(a,b)=1$, tức tồn tại $x_0,y_0\in F$ sao cho $b=x_0^2-ay_0^2$. Khi đó $Q(x,y,z)=ax^2+by^2-z^2$ có một vector không là $(y_0,1,x_0)$.
+    \end{enumerate}
+\end{proof}
+\begin{Comment}
+    Cho $K$ là trường địa phương đặc số khác 2. Khi đó ta có tính chất của ký hiệu Hilbert
+    \begin{enumerate}
+        \item $(a,b)=(b,a)$.
+
+        \item $(a,1)=(1,a)=1$.
+        
+        \item Nếu $a \notin (K^{\times})^2$ thì tồn tại $b \in K^{\times}$ sao cho $(a,b)=-1$.
+        
+        \item $(a,b_1b_2)=(a,b_1)(a,b_2)$ và $(a_1a_2,b)=(a_1,b)(a_2,b)$.
+
+        \item Vì $(a,b)(1/a,b)=(1,b)=1$ nên $(a,b)=(1/a,b)$.
+        
+        \item $(a,a)=(a,-a)(a,-1)=(a,-1)$.
+
+        \item Nếu $a\sim b, c\sim d$ trong $K^{\times}/(K^{\times})^2$ thì $(a,c)=(b,d)$. Thật vậy, viết $a=bu^2,c=dv^2$ với $u,v \in K^{\times}$ thì $(a,c)=(bu^2,dv^2)=(b,d)(u^2,v^2)(b,v^2)(u^2,d)=(b,d)$.
+    \end{enumerate}
+\end{Comment}
+\begin{definition}
+    Cho $K$ là trường địa phương đặc số khác 2 hoặc $K=\R$. Cho $Q$ là một dạng toàn phương không suy biến, $n-$chiều trên $K$, trên một cơ sở trực giao nào đó, $Q$ có dạng 
+    \[Q(x_1,\ldots,x_n)=a_1x_1^2+\ldots+a_nx_n^2.\]
+    Khi đó 
+    \[c_K(Q)=\prod_{i<j}(a_i,a_j)_K \in \{\pm1\}.\]
+    được gọi là bất biến Hasse của $Q$.
+
+    Nếu $n=1$, quy ước $c_K(Q)=1$.
+\end{definition}
+\begin{Comment}
+    Bất biến Hasse chỉ định nghĩa cho dạng toàn phương không suy biến. Thật vậy, giả sử $Q$ là một dạng toàn phương suy biến thì $Q\sim \sum_{i=1}^{n}a_ix_i^2$ mà $\disc(Q)=\prod_{i=1}^{n}a_i=0$, tức tồn tại $a_i=0$, khi đó không định nghĩa được $(a_i,a_j)_K$.
+\end{Comment}
+
+\begin{lemma}
+    Cho $K$ là trường địa phương đặc số khác 2 hoặc $K=\R$. Cho $Q$ là một dạng toàn phương không suy biến, 2 chiều trên $K$. Khi đó với $c\in K^{\times}$ thì 
+    \[c\in Q(K^2)\iff (c,-\disc(Q))_K=c_K(Q).\]
+\end{lemma}
+\begin{proof}
+    Không mất tổng quát, giả sử 
+    $Q(x,y)=ax^2+by^2,\quad a,b\in K^{\times}.$
+
+    Khi đó \[c\in Q(K^2)\iff Q(x,y)-cz^2 \text{ có vector không} \iff (a/c)x^2+(b/c)y^2-z^2 \text{ có vector không}\]
+    Theo \cref{prop:1.38}, điều này xảy ra nếu và chỉ nếu $(a/c,b/c)=1$.
+
+    Lại có
+    \begin{align*}
+        (a/c,b/c)&=(a,b/c)(1/c,b/c)\\
+        &= (a,b)(a,1/c)(1/c,b)(1/c,1/c)\\
+        &= (a,b)(1/c,a)(1/c,b)(1/c,-1)\\
+        &= (a,b)(1/c,ab)(1/c,-1)\\
+        &= (a,b)(1/c, -ab)\\
+        &=(a,b)(c,-\disc(Q)).
+    \end{align*}
+    Vậy $(a/c,b/c)=1\iff (a,b)(c,-\disc(Q))=1\iff (a,b)=(c,-\disc(Q))$.
+
+    Nói cách khác $c_K(Q)=(a,b)$ không phụ thuộc vào cách chọn cơ sở để chéo hoá $Q$ khi $\dim(Q)=2$.
+\end{proof}
+\begin{theorem}
+    Cho $K$ là trường địa phương đặc số khác 2 hoặc $K=\R$. Nếu 
+    \[Q(x_1,\ldots,x_n)=a_1x_1^2+\ldots+a_nx_n^2\]
+    là một dạng toàn phương không suy biến và $Q$ đồng dạng với 
+    \[Q'(x_1,\ldots,x_n)=b_1x_1^2+\ldots+b_nx_n^2\]
+    thì \[c_K(Q)=c_K(Q').\]
+\end{theorem}
+\begin{proof}
+    Theo \cref{lem:1.40} thì định lý đúng cho $n=2$, còn $n=1$ là hiển nhiên. Vì vậy, ta xét với $n>2$, khi đó
+
+
+    Tồn tại một dãy các cơ sở trực giao sao cho đưa $Q(x_1, \ldots, x_n)$ về $Q'(x_1, \ldots, x_n)$, và mỗi cơ sở trong dãy đó chỉ khác cơ sở liền trước nhiều nhất hai vectơ.
+
+Nếu ta chứng minh rằng $c_K(Q)$ là bất biến sau mỗi bước trong dãy đó, thì nó sẽ là bất biến trong toàn bộ quá trình.  
+
+Vì các hệ số trong chéo hóa của một dạng toàn phương chính là giá trị của nó trên cơ sở trực giao, nên ta có thể giả sử rằng $a_i \ne b_i$ chỉ xảy ra với nhiều nhất hai chỉ số $i$.
+
+Hơn nữa, tích
+$$
+\prod_{i < j} (a_i, a_j)_K
+$$
+không phụ thuộc vào hoán vị của các phần tử $a_1, \ldots, a_n$.  
+
+Do đó, không mất tính tổng quát, ta có thể giả sử $a_i = b_i$ với $i > 2$. Khi đó, theo định lý khử Witt thì
+$$
+a_1 x_1^2 + a_2 x_2^2 \sim b_1 x_1^2 + b_2 x_2^2
+$$
+tức là $a_1 a_2 \sim b_1 b_2$ và 
+$$
+(a_1, a_2) = (b_1, b_2).
+$$
+Vậy
+    \begin{align*}
+        c_K(Q)&=(a_1,a_2)\prod_{2<i}(a_1a_2,a_i)\prod_{2<i<j}(a_i,a_j)\\
+        &= (b_1,b_2)\prod_{2<i}(b_1b_2,b_i)\prod_{2<i<j}(b_i,b_j)\\
+        &= c_K(Q').
+    \end{align*}
+Tóm lại, bất biến Hasse không phụ thuốc vào việc chọn cơ sở trực giao để chéo hoá.    
+\end{proof}
+
+% \begin{theorem}
+%     Cho $K$ là một trường địa phương đặc số khác 2 hoặc $K=\R$. Cho $Q$ là một dạng toàn phương không suy biến 3 chiều trên $K$. Khi đó $d\in K^{\times}\cap Q(K^3)$ nếu và chỉ nếu dạng toàn phương 4 chiều $Q-dt^2$ thoả mãn ít nhất một trong hai điều kiện sau
+%     \begin{enumerate}
+%         \item $\disc(Q-dt^2)\notin (K^{\times})^2$.
+%         \item $c_K(Q-dt^2)=(-1,-1)$.
+%     \end{enumerate}
+% \end{theorem}
+% \begin{proof}
+%     Không mất tổng quát, bằng cách chọn một cơ sở trực giao nếu cần, ta có thể giả sử 
+%     \[Q(x,y,z)=ax^2+by^2-cz^2,\text{ với } a,b,c \in K^{\times}.\]
+%     Khi đó \[Q(x,y,z)-dt^2=(ax^2+by^2)-(cz^2+dt^2)=Q_1(x,y)-Q_2(z,t).\]
+%     \begin{enumerate}
+%         \item Giả sử $-\disc(Q_1)=-ab\in (K^{\times})^2$, khi đó $Q_1$ có vector không và do đó $Q$ có vector không. Tức $d\in K^{\times}\cap Q(K^3)$.
+
+%         Bây giờ, giả sử $Q-dt^2$ thoả mãn điều kiện $(1)$ hoặc $(2)$ của định lý. 
+        
+%         Vì $-\disc(Q_1)\in (K^{\times})^2$ nên $-\disc(Q_1)\sim 1$ và do đó
+%         \[\disc(Q-dt^2)=ab(-c)(-d)=\disc(Q_1)\disc(Q_2)\sim -\disc(Q_2)\]
+%         Khi đó, nếu $-\disc(Q_2)\notin (K^{\times})^2$ thì $(1)$ được thoả mãn. Còn nếu $-\disc(Q_2)=-cd\in (K^{\times})^2$, ta sẽ chỉ ra $c_K(Q-dt^2)=(-1,-1)$. Thật vậy, ta có
+%         \begin{align*}
+%             c_K(Q-dt^2)&=c_K(ax^2+by^2-cz^2-dt^2)\\
+%             &= (a,b)(a,-c)(a,-d)(b,-c)(b,-d)(-c,-d)\\
+%             &= (a,b)(a,cd)(b,cd)(-c,-d)\\
+%             &= (a,b)(ab,cd)(-c,-d)
+%         \end{align*}
+%         Mà $-ab\sim 1, -cd\sim 1$ nên $ab\sim -1, cd\sim -1, b\sim -1/a \sim -a$ và $-d\sim 1/c\sim c$.
+%         Vì vậy
+%         \begin{align*}
+%             c_K(Q-dt^2)&= (a,-a)(-1,-1)(-c,c)=(-1,-1).
+%         \end{align*}
+%         Lập luận tương tự cho trường hợp $-\disc(Q_2)\in (K^{\times})^2$.
+        
+%         \item Nếu $-\disc(Q_1),-\disc(Q_2)\notin (K^{\times})^2$. 
+        
+%         Giả sử $Q$ có vector không, khi đó tồn tại $k \in [Q_1(K^2)\cap Q_2(K^2)]\setminus\{0\}$ (theo \cref{cor:1.13}. Khi đó, theo \cref{lem:1.40} thì 
+%         \[(a,b)=(k,-\disc(Q_1)=(k,-ab)\]
+%         và 
+%         \[(c,d)=(k,-\disc(Q_2))=(k,-cd)\]
+%         % Vì $-\disc(Q_1),-\disc(Q_2)\notin (K^{\times})^2$ nên $
+%         Nếu $(a,b)=(c,d)$ thì $(k,-ab)=(k,-cd)$.
+        
+%     \end{enumerate}
+% \end{proof}
+\begin{theorem}
+Số chiều, biệt thức và bất biến Hasse xác định một dạng toàn phương không suy biến trên một trường địa phương, lên đến phép tương đương.
+\end{theorem}
+
+\begin{proof}
+Gọi $Q_1$ và $Q_2$ là hai dạng toàn phương không suy biến có cùng số chiều $n$ trên trường địa phương $K$, sao cho
+$$
+\operatorname{disc}(Q_1) \sim \operatorname{disc}(Q_2), \quad \text{và} \quad c_K(Q_1) = c_K(Q_2).
+$$
+Ta sẽ chứng minh rằng $Q_1 \cong Q_2$ bằng phương pháp quy nạp theo số chiều $n$. Với $n = 1$, định lý hiển nhiên đúng.
+
+Giả sử định lý đúng với mọi số chiều nhỏ hơn $n$, và xét trường hợp $n > 1$. Ta sẽ chứng minh rằng $Q_1$ và $Q_2$ cùng biểu diễn một giá trị khác $0$. Khi đó, ta có thể chéo hóa và áp dụng giả thiết quy nạp.
+
+Với $n = 2$, theo \cref{lem:1.40} thì $Q_1$ và $Q_2$ biểu diễn cùng một giá trị.
+
+Với $n > 2$, dạng toàn phương $Q_1 \perp -Q_2$ có số chiều $2n > 5$, nên $Q_1$ và $Q_2$ cùng biểu diễn một giá trị khác $0$.
+
+Giả sử giá trị đó là $d \in K^\times$. Khi đó ta có thể chéo hóa:
+$$
+Q_1(x_1, \ldots, x_n) = dx_1^2 + \sum_{i=2}^n a_i x_i^2 = dx_1^2 + Q_1',
+$$
+và (trong một hệ tọa độ khác có thể khác):
+$$
+Q_2(y_1, \ldots, y_n) = dy_1^2 + \sum_{i=2}^n b_i y_i^2 = dy_1^2 + Q_2',
+$$
+với $a_i, b_i \in K^\times$. Rõ ràng $Q_1'$ và $Q_2'$ có số chiều $n - 1$.
+
+Hơn nữa, ta có:
+$$
+\operatorname{disc}(Q_1') \sim \operatorname{disc}(Q_2') \quad \text{vì} \quad da_2 \cdots a_n \sim db_2 \cdots b_n.
+$$
+
+Điều này dẫn đến $c_K(Q_1') = c_K(Q_2')$, bởi vì bất biến Hasse của $Q_1$ là:
+$$
+c_K(Q_1) = \prod_i (d, a_i)_K \prod_{i < j} (a_i, a_j)_K = (d, \operatorname{disc}(Q_1'))_K \cdot c_K(Q_1'),
+$$
+và bất biến Hasse của $Q_2$ là:
+$$
+c_K(Q_2) = (d, \operatorname{disc}(Q_2'))_K \cdot c_K(Q_2').
+$$
+
+Do $c_K(Q_1) = c_K(Q_2)$ và $\operatorname{disc}(Q_1') \sim \operatorname{disc}(Q_2')$, nên $c_K(Q_1') = c_K(Q_2')$. Áp dụng giả thiết quy nạp, ta có $Q_1' \cong Q_2'$. Suy ra $Q_1 \cong Q_2$.
+\end{proof}

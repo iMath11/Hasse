@@ -1,0 +1,179 @@
+\ProvidesPackage{macros} % Định nghĩa gói macros
+
+%---------------------------------------------------------------
+% Định nghĩa chế độ draft
+\newif\if@myfiledraft
+\DeclareOption{draft}{\@myfiledrafttrue}
+\ProcessOptions\relax
+
+\if@myfiledraft
+  \newcommand{\myterm}[1]{\emph{#1}\marginpar{\textbf{TERM:} #1}}
+\else
+  \newcommand{\myterm}[1]{\emph{#1}}
+\fi
+
+%---------------------------------------------------------------
+% Cấu hình trang
+\RequirePackage[a4paper,verbose,
+                tmargin=2cm,bmargin=2cm,
+                lmargin=2.5cm,rmargin=1.5cm]{geometry}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\RequirePackage{setspace}
+\onehalfspacing
+
+%---------------------------------------------------------------
+% Định dạng font và ngôn ngữ
+\RequirePackage[T5]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[vietnamese]{babel}
+
+%---------------------------------------------------------------
+% Gói cần thiết
+\RequirePackage{
+  amsmath,
+  amssymb,
+  amsthm,
+  array,
+  bbm,
+  commath,
+  gensymb,
+  graphicx,
+  mathrsfs,
+  mathtools,
+  nicematrix,
+  pgfplots,
+  quiver,
+  tcolorbox,
+  tikz,
+  tikz-cd,
+  wrapfig,
+  xcolor,
+  multicol,
+  xy,
+  physics
+}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\RequirePackage{xy}
+
+%---------------------------------------------------------------
+% Liên kết và siêu liên kết
+\RequirePackage{hyperref}
+\hypersetup{
+  unicode=true,
+  pdfusetitle=true,
+  bookmarks=true,
+  bookmarksopen=false,
+  pdfborder={0 0 1},
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=red,
+  citecolor=green
+}
+
+%---------------------------------------------------------------
+% Định nghĩa các lệnh toán học thường dùng
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\PP}{\mathbb{P}}
+
+% Toán tử
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\pid}{PID}
+\DeclareMathOperator{\ufd}{UFD}
+\DeclareMathOperator{\Char}{Char} % Tránh xung đột với \char
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\id}{Id}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rel}{rel}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Br}{Br}
+%---------------------------------------------------------------
+% Môi trường định lý
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{\textbf{Định lý}}[section]
+\newtheorem{lemma}[theorem]{\textbf{Bổ đề}}
+\newtheorem{corollary}[theorem]{\textbf{Hệ quả}}
+\newtheorem{proposition}[theorem]{\textbf{Mệnh đề}}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{\textbf{Định nghĩa}}
+\newtheorem{example}[theorem]{\textbf{Ví dụ}}
+\newtheorem*{exercise}{\textbf{Bài tập}}
+\newtheorem*{Comment}{\textbf{Nhận xét}}
+\newtheorem{question}[theorem]{\textbf{Câu hỏi}}
+\newtheorem*{solution}{\textbf{Lời giải}}
+
+%---------------------------------------------------------------
+% Tên tiếng Việt cho các môi trường
+\providecommand{\theoremname}{\textbf{Định lý}}
+\providecommand{\definitionname}{\textbf{Định nghĩa}}
+\providecommand{\propositionname}{\textbf{Mệnh đề}}
+\providecommand{\lemmaname}{\textbf{Bổ đề}}
+\providecommand{\corollaryname}{\textbf{Hệ quả}}
+\providecommand{\examplename}{\textbf{Ví dụ}}
+\providecommand{\remarkname}{\textbf{Nhận xét}}
+\providecommand{\questionname}{\textbf{Câu hỏi}}
+\providecommand{\exercisename}{\textbf{Bài tập}}
+\providecommand{\solutionname}{\textbf{Lời giải}}
+\providecommand{\proofname}{\textbf{Chứng minh}}
+
+
+% === Gói hỗ trợ và tham chiếu ===
+\RequirePackage{etoolbox} % Cho phép thêm mã sau môi trường (e.g., tự động gán nhãn)
+\RequirePackage{cleveref} % Hỗ trợ tham chiếu thông minh với tên tiếng Việt
+
+% === Gán nhãn tự động ===
+% Thêm nhãn \label cho các môi trường định lý và phương trình
+\AtEndEnvironment{theorem}{\label{thm:\thetheorem}}
+\AtEndEnvironment{equation}{\label{eq:\theequation}}
+\AtEndEnvironment{proposition}{\label{prop:\theproposition}}
+\AtEndEnvironment{lemma}{\label{lem:\thelemma}}
+\AtEndEnvironment{corollary}{\label{cor:\thecorollary}}
+\AtEndEnvironment{definition}{\label{def:\thedefinition}}
+\AtEndEnvironment{example}{\label{ex:\theexample}}
+\AtEndEnvironment{remark}{\label{rem:\theremark}}
+
+% === Định nghĩa tên cho cleveref bằng tiếng Việt ===
+\crefname{theorem}{định lý}{định lý}
+\crefname{proposition}{mệnh đề}{mệnh đề}
+\crefname{lemma}{bổ đề}{bổ đề}
+\crefname{corollary}{hệ quả}{hệ quả}
+\crefname{definition}{định nghĩa}{định nghĩa}
+\crefname{example}{ví dụ}{ví dụ}
+\crefname{remark}{lưu ý}{lưu ý}
+\crefname{equation}{phương trình}{phương trình}
+% Kết thúc gói
+\endinput

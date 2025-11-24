@@ -1,0 +1,143 @@
+\section{Nguyên lý Hasse-Minkowski}
+\begin{theorem}[Hasse-Minkowski]
+    Cho $Q(x_1,\ldots,x_n)$ là một dạng toàn phương trên $\Q$.
+    \begin{enumerate}
+        \item Với $r\in \Q^{\times}$, phương trình $Q=r$ có nghiệm trên $\Q$ khi và chỉ khi nó có nghiệm trên mọi $\Q_v$ với $v\in \mathcal{P}\cup \{\infty\}$.
+
+        \item Phương trình $Q=0$ có nghiệm không tầm thường trên $\Q$ khi và chỉ khi nó có nghiệm không tầm thường trên mọi $\Q_v$ với $v\in \mathcal{P}\cup \{\infty\}$.
+    \end{enumerate}
+\end{theorem}
+\begin{theorem}
+    Cho $Q(x_1,\ldots,x_n)$ là một dạng toàn phương không suy biến trên $\Q$. Khi đó phương trình $Q=0$ có nghiệm không tầm thường trên $\Q$ khi và chỉ khi nó có nghiệm không tầm thường trên mọi $\Q_v$ với $v\in \mathcal{P}\cup \{\infty\}$.
+\end{theorem}
+\begin{Comment}
+    Hai định lý trên là tương đương. Hiển nhiên \cref{thm:2.1} suy ra \cref{thm:2.2}.
+
+    Ngược lại, giả sử \cref{thm:2.2} đúng. Xét $Q(x_1,\ldots,x_n)$ là một dạng toàn phương trên $Q$.
+    \begin{enumerate}
+        \item Nếu $Q$ không suy biến. 
+        \begin{enumerate}
+            \item \cref{thm:2.1}.2 đúng là hiển nhiên.
+            \item \cref{thm:2.1}.1 đúng. Vì theo \cref{cor:1.11}, nếu $Q$ là dạng toàn phương không suy biến thì $Q=r$ có nghiệm trên $\F$ khi và chỉ khi $Q-rx_{n+1}^2$ có vector không trên $\F$.
+        \end{enumerate}
+
+        \item Nếu $Q$ suy biến.
+        \begin{enumerate}
+            \item \cref{thm:2.1}.2 đúng, vì theo \cref{prop:1.4}, mọi dạng toàn phương suy biến đều có vector không.
+
+            \item \cref{thm:2.1}.1 đúng. Thật vậy, nếu $Q=r$ có nghiệm trên mọi $\Q$ thì hiển nhiên nó cũng có nghiệm trên mọi $\Q_v\supset \Q$ với mọi $v$. Vì vậy ta chỉ cần chỉ ra nếu $Q=r$ có nghiệm trên mọi $\Q_p$ thì nó có nghiệm trên $\Q$. 
+            
+            Gọi $V$ là không gian vector mà $Q$ được định nghĩa. Vì $Q$ suy biến nên $V^{\perp}\neq \{0\}$. Đặt \[V=V^{\perp}\oplus W,\quad Q':=Q|_W.\]
+            Khi đó $Q'$ là dạng toàn phương không suy biến trên $Q$ và $Q'(w)=Q(w,u)$ với mọi $w\in W$ và $u\in V^{\perp}$. 
+            
+            Vì $Q(w,u)=r$ có nghiệm trên mọi $\Q_v$ nên $Q'(w)=r$ có nghiệm trên mọi $\Q_v$. Theo \cref{cor:1.11}, điều này tương đương với $Q'-rt^2=0$ có nghiệm không tầm thường trên mọi $\Q_v$. Theo \cref{thm:2.2} thì $Q'-rt^2=0$ có nghiệm không tầm thường trên $\
+            Q$. Và do đó $Q(w,0)=Q'(w)=r$ có nghiệm trên $\Q$.
+        \end{enumerate}
+    \end{enumerate}
+\end{Comment}
+Lưu ý: ta nói $Q$ biểu diễn $0$ tương đương với $Q=0$ có nghiệm không tầm thường, hay $Q$ có vector không.
+
+
+Nếu $Q$ biểu diễn $0$ trên $\Q$ thì nó cũng biểu diễn $0$ trên mọi $\Q_v\supset \Q$. Vì vậy ta chỉ cần chứng minh nếu $Q$ biểu diễn $0$ trên mọi $\Q_v$ thì nó cũng biểu diễn $0$ trên $\Q$. 
+
+Trường hợp $n=1$ là tầm thường, ta chứng minh \cref{thm:2.2} bằng phép quy nạp theo số chiều $n\geq 2$ của $\Q$. Hơn nữa, không mất tổng quát (nếu cần ta chọn một cơ sở trực giao để đưa $Q$ về dạng chéo), ta có thể giả sử dạng toàn phương không suy biến $Q$ có dạng
+\[Q(x_1,\ldots,x_n) = a_1x_1^2+\ldots+a_nx_n^2\text{ với các } a_i\in \Q^{\times}.\]
+\begin{proposition}
+    Dạng toàn phương không suy biến $Q(x,y)=ax^2+by^2$ biểu diễn $0$ trên mọi $\Q_v$ thì nó biểu diễn $0$ trên $\Q$.
+\end{proposition}
+\begin{proof}
+Ta có \[Q=0\iff ax^2+by^2=0\iff x^2-(-b/a)y^2=0.\] 
+Theo \cref{prop:1.9}, $Q$ biểu diễn $0$ trên trường $F$ (có đặc số khác 2) nếu và chỉ nếu $-b/a\in (F^{\times})^2$. 
+
+Đặt $c=-b/a=\pm \prod_{i=1}^{n}p_i^{e_i} \in \Q^{\times}$ với các $p_i \in \mathcal{P}$ phân biệt. 
+
+Để $c\in (\Q_{v}^{\times})^2$ thì $2\mid e_i$ với mọi $i$ và $c>0$ (do $c\in (\Q_{\infty}^{\times})^2$). Do đó $c\in (\Q^{\times})^2$ và vì vậy $Q$ biểu diễn $0$ trên $\Q$.
+\end{proof}
+
+\begin{proposition}
+    Dạng toàn phương không suy biến $Q(x,y,z)=ax^2+by^2+cz^2$ biểu diễn $0$ trên mọi $\Q_v$ thì nó biểu diễn $0$ trên $\Q$.
+\end{proposition}
+\begin{proof}
+    Vì $Q=0$ biểu diễn $0$ trên $\R=\Q_{\infty}$ nên một trong $a,b,c$ phải trái dấu với hai hệ số còn lại. 
+    
+    Bằng cách nhân cả hai vế của phương trình $Q=0$ với một tỉ lệ thích hợp và phép đổi biến, không mất tổng quát, ta có thể giả sử $Q(x,y,z)=x^2-ay^2-bz^2$ với $a,b$ nguyên, $0<|a|\leq |b|$ và không có ước chính phương. 
+    
+    Ta sẽ chứng minh mệnh đề bằng quy nạp theo $|a|+|b|$. 
+
+    Nếu $|a|+|b|=2$ thì $|a|=|b|=1$. Khi đó ta có các trường hợp 
+    \begin{itemize}
+        \item $Q(x,y,z)=x^2-y^2\pm z^2$ có vector không là $(1,1,0)$ trên $\Q$.
+
+        \item $Q(x,y,z)=x^2+y^2-z^2$ có vector không là $(1,0,1)$ trên $\Q$.
+        \item $Q(x,y,z)=x^2+y^2+z^2$ không có vector không trên $\Q_{\infty}$, nên ta loại trường hợp này.
+    \end{itemize}
+    Với $|a|+|b|>2$, dẫn đến $|b|\geq 2$. Vì $b$ không có ước chính phương, nên giả sử $b=\pm \prod_{i=1}^{k}p_i$ với các $p_i\in \mathcal{P}$ phân biệt.
+
+    Ta sẽ chỉ ra $a$ là bình phương theo modulo $b$, theo định lý thặng dư Trung Hoa, ta chỉ cần chứng minh $a$ là bình phương theo mỗi modulo $p_i\mid b$.
+
+    Với mỗi ước nguyên tố $p\mid b$, theo giả thiết thì $Q$ có một vector không $(x_p,y_p,z_p)\in \Q_p^3$. Không mất tổng quát, theo \cref{prop:1.26}, ta có thể giả sử $(x_p,y_p,z_p)\in \Z_p^3$ là nguyên sơ (tức tồn tại ít nhất một trong 3 số thuộc $\Z_p^{\times}$).
+
+    Ta sẽ chỉ ra $y_p \in \Z_p^{\times}$. Thật vậy, nếu $p\mid y_p$ thì $x_p^2\equiv 0\mod p$ (vì $p\mid b$), tức $p\mid x_p$. 
+    
+    Suy ra $bz_p^2 = x_p^2-ay_p^2\equiv 0\mod p^2$. Lại có $b$ không có ước chính phương và $p\mid b$ nên $p\mid z_p$. Dẫn đến $x_p,y_p,z_p \equiv 0\mod p$, mâu thuẫn với tính nguyên sơ của $(x_p,y_p,z_p)$.
+
+    Do đó $ay_p^2\equiv x_p^2$ và $y_p\in \Z_p^{\times}$ ta thu được $a\equiv (y_p^{-1}x_p)^2 \mod p$. 
+    
+    Vậy tồn tại $q,m\in \Z$ sao cho $a+bq=m^2$, không mất tổng quát, giả sử $|m|\leq |b|/2$. Ta có $q\neq 0$ vì nếu $q=0$ thì $a$ có ước chính phương, mâu thuẫn. Đặt $q=cd^2$ với $c,d\in \Z\setminus\{0\}$ và $c$ không có ước chính phương. Khi đó
+    \[m^2=a+bq=a+bcd^2\iff \dfrac{b}{c} = \dfrac{m^2-a}{(cd)^2}=\left(\dfrac{m}{cd}\right)^2-\left(\dfrac{1}{cd}\right)^2 \in \{y^2-az^2 \neq 0:y,z\in \mathbb{Q}\}.\]
+    Theo \cref{prop:1.38}, vì $ay^2+bz^2-x^2$ có vector không trên mọi $\Q_v$ nên tồn tại $y_v,z_v\in \Q_v$ sao cho $b=y_v^2-az_v^2$. Kết hợp với \cref{prop:1.37} thì $\{y^2-az^2 \neq 0:y,z\in \mathbb{Q}\}\subset \{y_v^2-az_v^2 \neq 0:y_v, z_v\in \mathbb{Q}_v\} \leq\Q_v^{\times}$, ta suy ra $c\in \{y_v^2-az_v^2 \neq 0:y_v, z_v\in \mathbb{Q}_v\}$. Lại áp dụng \cref{prop:1.38},  $ay^2+cz^2-x^2$ có vector không trên mọi $\Q_v$.
+
+    Hơn nữa, $|a|+|c|<|a|+|b|$. Thật vậy, vì $|a|\leq |b|$ và $|m|\leq |b|/2$ nên
+    \[|bcd^2|=|m^2-a|\leq |m|^2+|a|\leq |b|^2/4+|b|.\]
+    Suy ra $|c|\leq |cd^2|\leq |b|/4+1<|b|$ do $|b|\geq 2$.
+
+    Theo giả thiết quy nạp thì $x^2-ay^2-cz^2$ biểu diễn $0$ trên $\Q$. Áp dụng \cref{prop:1.38} thì \[c\in \{y^2-az^2 \neq 0:y,z\in \mathbb{Q}\}\leq \Q^{\times}.\]
+    Lại có \[\dfrac{b}{c} \in \{y^2-az^2 \neq 0:y,z\in \mathbb{Q}\}\]
+    nên $b \in \{y^2-az^2 \neq 0:y,z\in \mathbb{Q}\}$, do đó theo \cref{prop:1.38} thì $Q(x,y,z)=x^2-ay^2-bz^2$ biểu diễn $0$ trên $\Q$.
+\end{proof}
+\begin{proposition}
+    Dạng toàn phương không suy biến 4 chiều $Q(x,y,z,t)$ biểu diễn $0$ trên mọi $\Q_v$ thì nó biểu diễn $0$ trên $\Q$.
+\end{proposition}
+\begin{proof}
+    Không mất tổng quát, giả sử dạng toàn phương không suy biến $Q$ có dạng
+    \[Q(x,y,z,t)=(ax^2+by^2)-(cz^2+dt^2)=Q_1(x,y)-Q_2(z,t) \text{ với } a,b,c,d \in \Q^{\times}.\]
+    Khi đó $Q_1,Q_2$ cũng là các dạng toàn phương không suy biến. Giả sử $Q$ biểu diễn không trên mọi trường $\Q_v$, theo \cref{cor:1.13}, tồn tại $k_v\in \Q_v^{\times}$ sao cho $Q_1$ và $Q_2$ cùng biểu diễn.
+
+    Khi đó, theo \cref{lem:1.40}, với mọi chốn $v$, ta có
+    \[(k_v,-ab)_v=(a,b)_v \text{ và } (k_v,-cd)_v=(c,d)_v.\]
+    Suy ra 
+    \[\prod_{v}(k_v,-ab)_v=\prod_{v}(a,b)_v=1=\prod_{v}(c,d)_v=\prod_{v}(k_v,-cd)_v.\]
+    Khi đó, tồn tại $k\in \Q^{\times}$ sao cho 
+    \[(k,-ab)_v=(a,b)_v \text{ và } (k,-cd)_v=(c,d)_v.\]
+    Suy ra $ax^2+by^2-kw^2$ và $cz^2+dt^2-kw^2$ biểu diễn $0$ trên mọi $\Q_v$ và do đó biểu diễn $0$ trên $\Q$(theo \cref{prop:2.4}). Từ đó $Q$ biểu diễn $0$ trên $\Q$.
+\end{proof}
+\begin{proposition}
+    Dạng toàn phương không suy biến $n\geq 5$ chiều biểu diễn $0$ trên mọi $\Q_v$ thì nó biểu diễn $0$ trên $\Q$.
+\end{proposition}
+\begin{proof}
+    Không mất tổng quát, xét 
+    \[Q(x_1,\ldots,x_n)=(a_1x_1^2+a_2x_2^2)-(a_3x_3^2+\ldots+a_nx_n^2)=Q_1(x_1,x_2)-Q_2(x_3,\ldots,x_n)\text{ với các } a_i \in \Q^{\times}.\]
+Đặt
+\[
+S = \{2, \infty\} \cup \{p \in \mathcal{P} : \exists i \geq 3 \text{ sao cho } a_i \notin \mathbb{Z}_p^\times \}.
+\]
+
+Với mọi \( v \in S \), hai dạng toàn phương \( Q_1 \) và \( Q_2 \) đều biểu diễn một phần tử khác không chung \( \alpha_v \) trên \( \mathbb{Q}_v \), vì \( Q \) có véc-tơ không tầm thường thỏa mãn \( Q = 0 \) trên \( \mathbb{Q}_v \) (theo \cref{cor:1.13}). Tức là:
+\[
+Q_1(x_{1,v}, x_{2,v}) = \alpha_v = Q_2(x_{3,v}, \ldots, x_{n,v}) \quad \text{với } x_{i,v} \in \mathbb{Q}_v.
+\]
+
+Tập các bình phương khác không \( (\mathbb{Q}_v^\times)^2 \) là một tập mở, do đó lớp tương đương của \( (\mathbb{Q}_v^\times)^2 \) chứa \( \alpha_v \) là một tập mở. Dạng toàn phương \( Q_1 \) là ánh xạ liên tục, nên ảnh nghịch của lớp chứa \( \alpha_v \) là một tập mở \( A_v \subset \mathbb{Q}_v \times \mathbb{Q}_v \).
+
+Theo định lý xấp xỉ, tồn tại \( x_1, x_2 \in \mathbb{Q} \) sao cho \( (x_1, x_2) \in A_v \) với mọi \( v \in S \). Khi đó, đặt
+\[
+a := Q_1(x_1, x_2) \in \mathbb{Q}, \quad \text{thì } a/\alpha_v \in (\mathbb{Q}_v^\times)^2 \text{ với mọi } v \in S.
+\]
+
+Hơn nữa, \( Q' = at^2 - Q_2 \) biểu diễn $0$ trên mọi \( \mathbb{Q}_v \) với \( v \notin S \) (vì \( Q_2 \) là phổ quát trên \( \mathbb{Q}_v \) theo \cref{prop:1.28} (do \( n - 2 \geq 3 \)).
+
+Do đó, theo quy nạp, \( Q'\) biểu diễn $0$ trên \( \mathbb{Q} \), vì \( Q' \) là dạng toàn phương bậc \( n - 1 \). Điều này có nghĩa là phương trình \( Q_2 = a \) có nghiệm trên \( \mathbb{Q} \).
+
+Vậy $Q_1,Q_2$ đều biểu diễn $a$ trên $\Q$ nên \( Q = Q_1 - Q_2\) biểu diễn $0$ trên \( \mathbb{Q} \).
+
+\end{proof}
